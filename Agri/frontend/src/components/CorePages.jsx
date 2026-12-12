@@ -295,7 +295,7 @@ export function DataManagementPage() {
 }
 
 // 3. PRICE FORECASTING
-export function PriceForecastingPage({ commodity, market }) {
+export function PriceForecastingPage({ commodity, market, crops = [], markets = [], onCommodityChange, onMarketChange }) {
   const [horizon, setHorizon] = useState(7);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -311,8 +311,32 @@ export function PriceForecastingPage({ commodity, market }) {
       .finally(() => setLoading(false));
   }, [commodity, market, horizon]);
 
-  if (loading) return <div className="p-8 text-sm text-slate-500">Training chronological ML model & evaluating baseline...</div>;
-  if (error) return <div className="rounded-xl bg-rose-50 p-4 text-sm text-rose-700">{error}</div>;
+  const selectors = (
+    <div className="mb-4 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
+      <label className="block text-xs">
+        <span className="font-semibold text-navy-900">Choose your district / market</span>
+        <select aria-label="Choose district for crop price forecast" value={market} onChange={(event) => onMarketChange?.(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-navy-900 focus:border-emerald-600 focus:outline-none">
+          {markets.map((item) => {
+            const value = typeof item === 'string' ? item : item.market;
+            const label = typeof item === 'string' ? item : (item.district || item.market);
+            return <option key={value} value={value}>{label}</option>;
+          })}
+        </select>
+      </label>
+      <label className="block text-xs">
+        <span className="font-semibold text-navy-900">Choose crop</span>
+        <select aria-label="Choose crop for price forecast" value={commodity} onChange={(event) => onCommodityChange?.(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-navy-900 focus:border-emerald-600 focus:outline-none">
+          {crops.map((item) => {
+            const value = typeof item === 'string' ? item : item.commodity;
+            return <option key={value} value={value}>{value}</option>;
+          })}
+        </select>
+      </label>
+    </div>
+  );
+
+  if (loading) return <div className="rounded-xl border border-slate-200 bg-white p-5">{selectors}<div className="p-3 text-sm text-slate-500">Training chronological ML model &amp; evaluating baseline...</div></div>;
+  if (error) return <div className="rounded-xl border border-slate-200 bg-white p-5">{selectors}<div className="rounded-xl bg-rose-50 p-4 text-sm text-rose-700">{error}</div></div>;
 
   const combined = [
     ...(data.historical || []).map((h) => ({
@@ -336,6 +360,7 @@ export function PriceForecastingPage({ commodity, market }) {
         subtitle={`${data.model_name} vs ${data.baseline_model}`}
         badge={`Horizon: ${horizon} Days`}
       >
+        {selectors}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs">
             <span className="font-semibold text-navy-900">Forecast Horizon:</span>

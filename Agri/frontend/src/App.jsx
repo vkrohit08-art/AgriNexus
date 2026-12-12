@@ -95,7 +95,7 @@ export default function App() {
       case 'data':
         return <DataManagementPage />;
       case 'forecast':
-        return <PriceForecastingPage commodity={commodity} market={market} />;
+        return <PriceForecastingPage commodity={commodity} market={market} crops={crops} markets={markets} onCommodityChange={setCommodity} onMarketChange={setMarket} />;
       case 'supply-demand':
         return <SupplyDemandPage commodity={commodity} />;
       case 'smart-sell':
