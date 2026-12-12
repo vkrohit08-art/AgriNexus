@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { AlertOctagon, CheckCircle2, Cpu, Leaf, ShieldAlert, Truck, Warehouse } from 'lucide-react';
 import { agriApi } from '../services/api';
 import { SectionCard, StatusPill } from './CorePages';
+import { useTranslation } from '../i18n';
 
 // MODULE 1: SMART SELL-STORE-TRANSPORT DECISION ENGINE
 export function SmartSellingPage({ commodity, market, markets = [], onMarketChange }) {
+  const { t } = useTranslation();
   const [form, setForm] = useState({
     quantity_quintals: 50,
     storage_available_quintals: 50,
@@ -36,13 +38,13 @@ export function SmartSellingPage({ commodity, market, markets = [], onMarketChan
   return (
     <div className="space-y-5">
       <SectionCard
-        title="Smart Sell – Store – Transport Decision Engine"
-        subtitle="Evaluates Sell Now, Store & Sell Later, and Transport to Another Market side by side"
-        badge="Module 1"
+        title={t('Smart Sell – Store – Transport Decision Engine')}
+        subtitle={t('Evaluates Sell Now, Store & Sell Later, and Transport to Another Market side by side')}
+        badge={t('Module 1')}
       >
         <div className="mb-4 max-w-sm">
           <label className="block text-xs">
-            <span className="font-medium text-slate-600">Your district / starting market</span>
+            <span className="font-medium text-slate-600">{t('Your district / starting market')}</span>
             <select
               aria-label="Choose your district for Smart Sell"
               value={market}
@@ -52,14 +54,14 @@ export function SmartSellingPage({ commodity, market, markets = [], onMarketChan
               {markets.map((item) => {
                 const value = typeof item === 'string' ? item : item.market;
                 const label = typeof item === 'string' ? item : (item.district || item.market);
-                return <option key={value} value={value}>{label}</option>;
+                return <option key={value} value={value}>{t(label)}</option>;
               })}
             </select>
           </label>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7 mb-4">
           {[
-            ['quantity_quintals', 'Quantity (qtl)'],
+              ['quantity_quintals', 'Quantity (qtl)'],
             ['storage_available_quintals', 'Avail. Storage (qtl)'],
             ['storage_days', 'Storage Days'],
             ['storage_cost_per_quintal_day', 'Storage ₹/qtl/day'],
@@ -68,7 +70,7 @@ export function SmartSellingPage({ commodity, market, markets = [], onMarketChan
             ['other_expenses', 'Other Exp. ₹'],
           ].map(([key, label]) => (
             <label key={key} className="block text-xs">
-              <span className="font-medium text-slate-600">{label}</span>
+              <span className="font-medium text-slate-600">{t(label)}</span>
               <input
                 type="number"
                 value={form[key]}
@@ -83,14 +85,14 @@ export function SmartSellingPage({ commodity, market, markets = [], onMarketChan
           disabled={loading}
           className="rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800 disabled:opacity-50"
         >
-          {loading ? 'Evaluating...' : 'Recalculate Optimal Action'}
+          {loading ? t('Evaluating...') : t('Recalculate Optimal Action')}
         </button>
 
         {res && (
           <div className="mt-5 space-y-4">
             <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950">
               <div className="flex items-center gap-2 text-sm font-bold text-emerald-800">
-                <CheckCircle2 className="h-5 w-5" /> Recommended: {res.recommended_label}
+                <CheckCircle2 className="h-5 w-5" /> {t('Recommended:')} {t(res.recommended_label)}
               </div>
               <p className="mt-1">{res.explanation}</p>
             </div>
@@ -125,7 +127,7 @@ export function SmartSellingPage({ commodity, market, markets = [], onMarketChan
                     <div className="mt-2 text-2xl font-extrabold text-navy-900">
                       ₹{opt.net_revenue.toLocaleString()}
                     </div>
-                    <div className="text-[11px] text-slate-500">Expected Net Revenue ({opt.market})</div>
+                    <div className="text-[11px] text-slate-500">{t('Expected Net Revenue')} ({t(opt.market)})</div>
 
                     {opt.infeasible_reason && (
                       <div className="mt-2 rounded bg-rose-100 p-2 text-[11px] text-rose-800">
@@ -134,11 +136,11 @@ export function SmartSellingPage({ commodity, market, markets = [], onMarketChan
                     )}
 
                     <dl className="mt-3 space-y-1 border-t border-slate-100 pt-2 text-xs">
-                      <div className="flex justify-between"><dt className="text-slate-500">Price Used</dt><dd>₹{opt.price_used}/qtl</dd></div>
-                      <div className="flex justify-between"><dt className="text-slate-500">Gross Revenue</dt><dd>₹{opt.gross_revenue.toLocaleString()}</dd></div>
-                      <div className="flex justify-between"><dt className="text-slate-500">Transport Cost</dt><dd>-₹{opt.transport_cost.toLocaleString()}</dd></div>
-                      <div className="flex justify-between"><dt className="text-slate-500">Storage Cost</dt><dd>-₹{opt.storage_cost.toLocaleString()}</dd></div>
-                      <div className="flex justify-between"><dt className="text-slate-500">Handling &amp; Other</dt><dd>-₹{(opt.handling_cost + opt.other_expenses).toLocaleString()}</dd></div>
+                      <div className="flex justify-between"><dt className="text-slate-500">{t('Price Used')}</dt><dd>₹{opt.price_used}/qtl</dd></div>
+                      <div className="flex justify-between"><dt className="text-slate-500">{t('Gross Revenue')}</dt><dd>₹{opt.gross_revenue.toLocaleString()}</dd></div>
+                      <div className="flex justify-between"><dt className="text-slate-500">{t('Transport Cost')}</dt><dd>-₹{opt.transport_cost.toLocaleString()}</dd></div>
+                      <div className="flex justify-between"><dt className="text-slate-500">{t('Storage Cost')}</dt><dd>-₹{opt.storage_cost.toLocaleString()}</dd></div>
+                      <div className="flex justify-between"><dt className="text-slate-500">{t('Handling & Other')}</dt><dd>-₹{(opt.handling_cost + opt.other_expenses).toLocaleString()}</dd></div>
                       <div className="flex justify-between"><dt className="text-slate-500">Spoilage Loss</dt><dd className="text-rose-600">-₹{opt.spoilage_loss.toLocaleString()}</dd></div>
                     </dl>
                   </div>

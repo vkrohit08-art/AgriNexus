@@ -1,0 +1,5 @@
+.env
+buyer_orders.sqlite3
+buyer_orders.sqlite3-shm
+buyer_orders.sqlite3-wal
+__pycache__/

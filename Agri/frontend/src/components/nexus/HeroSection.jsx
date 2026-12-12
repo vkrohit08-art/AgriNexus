@@ -1,47 +1,61 @@
-import React from 'react';
-import { ArrowRight, BarChart3, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, BarChart3, Leaf, Sparkles, X } from 'lucide-react';
+import { useTranslation } from '../../i18n';
 
-export default function HeroSection({ onExploreDashboard, onViewAnalytics }) {
+const cropTips = {
+  onion: 'Compare today’s mandi prices and estimated transport costs before choosing where to sell.',
+  tomato: 'Tomatoes are perishable. Check nearby prices and plan a quick route to market.',
+  potato: 'Compare market prices for your harvest quantity to estimate your net earnings.',
+  rice: 'Check current market prices and compare nearby buyers before taking your crop to market.',
+  maize: 'Compare district prices and transport costs to find a suitable market for your maize.',
+};
+
+export default function HeroSection({ onExploreDashboard, onViewAnalytics, crops = [] }) {
+  const [popup, setPopup] = useState('');
+  const { t } = useTranslation();
+  const cropList = crops.length ? crops : ['Onion', 'Tomato', 'Potato', 'Rice', 'Maize'];
+  const selectedCrop = cropList.find((crop) => crop.toLowerCase() === popup.toLowerCase()) || popup;
+
   return (
-    <section className="relative min-h-64 overflow-hidden rounded-[26px] border border-[#d1e5c4] bg-[#cce7b7] shadow-sm">
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/hero-agri.jpg')" }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#e7f4dc]/95 via-[#d8edc8]/80 to-[#eaf5e1]/20" />
-
-      <div className="relative z-10 max-w-2xl px-6 py-7 sm:px-10 sm:py-9">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#c5ddb5] bg-white/70 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#397750]">
-          <Sparkles className="h-3.5 w-3.5" /> Your market update
+    <section className="landing-hero">
+      <div className="landing-hero-copy">
+        <div className="landing-eyebrow"><Sparkles size={14} /> {t('YOUR FARM, YOUR MARKET')}</div>
+        <h1>{t('Grow well.')}<br /><span>{t('Sell smarter.')}</span></h1>
+        <p>{t('Simple crop prices and market choices to help you decide where to sell.')}</p>
+        <div className="landing-actions">
+          <button onClick={onExploreDashboard} className="landing-primary">{t('See my farm')} <ArrowRight size={17} /></button>
+          <button onClick={onViewAnalytics} className="landing-secondary"><BarChart3 size={16} /> {t('Compare markets')}</button>
         </div>
+        <div className="landing-live-note"><span className="live-dot" /> {t('Your market helper is ready')}</div>
+      </div>
 
-        <h1 className="mt-3 max-w-xl text-2xl font-extrabold tracking-tight text-[#263c2d] sm:text-3xl lg:text-4xl">
-          Make a better selling decision today
-        </h1>
-
-        <p className="mt-2 text-sm font-bold text-[#387450] sm:text-base">
-          Your crop, nearby markets, and estimated earnings in one place.
-        </p>
-
-        <p className="mt-2 max-w-lg text-xs leading-relaxed text-[#536857] sm:text-sm">
-          Check today's price, compare nearby market offers, and see how much you could earn after transport.
-        </p>
-
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <button
-            onClick={onExploreDashboard}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#21875b] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#176d49] sm:text-sm"
-          >
-            Explore Dashboard <ArrowRight className="h-4 w-4" />
-          </button>
-          <button
-            onClick={onViewAnalytics}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#c1d9b5] bg-white/80 px-5 py-2.5 text-xs font-semibold text-[#397750] backdrop-blur-md transition hover:bg-white sm:text-sm"
-          >
-            <BarChart3 className="h-4 w-4" /> View Market Analytics
-          </button>
+      <div className="garden-scene">
+        <div className="garden-orbit garden-orbit-one" />
+        <div className="garden-orbit garden-orbit-two" />
+        <div className="crop-picker-card">
+          <div className="crop-picker-heading"><span><Leaf size={14} /> {t('Your crops')}</span><small>{t('Tap a crop for details')}</small></div>
+          <div className="crop-picker-list">
+            {cropList.map((crop) => (
+              <button key={crop} type="button" onClick={() => setPopup(crop)} className="crop-picker-item">
+                <span className="crop-leaf-icon"><Leaf size={13} /></span>{t(crop)}<ArrowRight size={12} />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
+
+      {popup && (
+        <div className="garden-popup-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setPopup(''); }}>
+          <section className="garden-popup" role="dialog" aria-modal="true" aria-labelledby="garden-popup-title">
+            <button className="garden-popup-close" aria-label="Close popup" onClick={() => setPopup('')}><X size={18} /></button>
+            <div className="garden-popup-icon"><Leaf size={20} /></div>
+            <h2 id="garden-popup-title">{t(selectedCrop)} {t('market helper')}</h2>
+            <p>{t(cropTips[popup.toLowerCase()] || `Check the latest ${selectedCrop} prices for your district and compare nearby markets before selling.`)}</p>
+            <div className="garden-popup-tip">{t('Choose your district and quantity to compare estimated earnings after transport.')}</div>
+            <button className="landing-primary popup-action" onClick={() => { setPopup(''); onViewAnalytics?.(); }}>{t('Explore crop prices')} <ArrowRight size={16} /></button>
+          </section>
+        </div>
+      )}
     </section>
   );
 }

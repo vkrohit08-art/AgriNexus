@@ -47,6 +47,8 @@ import NavigationBar from './components/nexus/NavigationBar';
 import Sidebar from './components/nexus/Sidebar';
 import Footer from './components/nexus/Footer';
 import { BuyersPage } from './components/CorePages';
+import AgriAssistantChat from './components/AgriAssistantChat';
+import { LanguageProvider } from './i18n';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Home', icon: Home },
@@ -119,7 +121,7 @@ export default function App() {
       case 'data-quality':
         return <DataQualityPage commodity={commodity} />;
       case 'buyers':
-        return <BuyersPage commodity={commodity} market={market} />;
+        return <BuyersPage commodity={commodity} market={market} crops={crops} onCommodityChange={setCommodity} />;
       default:
         return (
           <OverviewPage
@@ -136,6 +138,7 @@ export default function App() {
   };
 
   return (
+    <LanguageProvider>
     <div className="farmer-light-ui flex min-h-screen bg-[#f0f6e9] text-[#26382d]">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
@@ -173,5 +176,7 @@ export default function App() {
         <Footer onNavigate={setActiveTab} />
       </div>
     </div>
+    <AgriAssistantChat currentPage={activeTab} commodity={commodity} market={market} />
+    </LanguageProvider>
   );
 }

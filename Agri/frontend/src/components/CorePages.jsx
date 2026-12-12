@@ -34,6 +34,7 @@ import SmartRecommendation from './nexus/SmartRecommendation';
 import AlertPanel from './nexus/AlertPanel';
 import AIProcessingPanel from './nexus/AIProcessingPanel';
 import WeatherWidget from './nexus/WeatherWidget';
+import { useTranslation } from '../i18n';
 
 export function SectionCard({ title, subtitle, badge, children }) {
   return (
@@ -121,6 +122,7 @@ export function OverviewPage({ commodity, market, metadata, crops = [], markets 
   return (
     <div className="space-y-6">
       <HeroSection
+        crops={crops}
         onExploreDashboard={() => {
           document.getElementById('nexus-stats')?.scrollIntoView({ behavior: 'smooth' });
         }}
@@ -183,74 +185,159 @@ export function OverviewPage({ commodity, market, metadata, crops = [], markets 
   );
 }
 
-export function BuyersPage({ commodity, market }) {
-  const storageKey = 'agri-nexus-buyers-v1';
-  const [buyers, setBuyers] = useState(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      return Array.isArray(saved) ? saved : [];
-    } catch {
-      return [];
+export function BuyersPage({ commodity, market, crops = [], onCommodityChange = () => {} }) {
+  const companyDirectory = [
+    { name: 'Brigade Enterprises Ltd', type: 'Real-estate developer', url: 'https://www.brigadegroup.com/contact-us', hint: 'Land proposals are listed on its official contact page.' },
+    { name: 'Prestige Estates Projects Ltd', type: 'Real-estate developer', url: 'https://www.prestigeltd.in/', hint: 'Open the official company site to find current enquiries.' },
+    { name: 'SOBHA Limited', type: 'Real-estate developer', url: 'https://www.sobha.com/contact-us/', hint: 'Official contact page; confirm the right department before sending.' },
+    { name: 'Puravankara Limited', type: 'Real-estate developer', url: 'https://www.puravankara.com/contact', hint: 'Official contact page; confirm the right department before sending.' },
+    { name: 'Godrej Properties Ltd', type: 'Real-estate developer', url: 'https://www.godrejproperties.com/reach-us', hint: 'Official page includes land proposal enquiries.' },
+  ];
+  const clientIdKey = 'agri-nexus-buyer-client-v1';
+  const [clientId] = useState(() => {
+    let saved = localStorage.getItem(clientIdKey);
+    if (!saved) {
+      saved = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      localStorage.setItem(clientIdKey, saved);
     }
+    return saved;
   });
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [type, setType] = useState('Trader');
+  const [opportunities, setOpportunities] = useState([]);
+  const [dataNotice, setDataNotice] = useState('');
+  const [orders, setOrders] = useState([]);
+  const [form, setForm] = useState({ company_name: '', buyer_phone: '', request_type: 'crop_purchase', quantity_quintals: 10, note: '', sms_consent: false });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
 
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(buyers));
-  }, [buyers]);
+    let active = true;
+    agriApi.buyerOpportunities(commodity).then((result) => {
+      if (!active) return;
+      setOpportunities(result.markets || []);
+      setDataNotice(result.data_notice || '');
+    }).catch((err) => active && setError(err.message));
+    agriApi.buyerOrders(clientId).then((result) => active && setOrders(result.orders || [])).catch(() => {});
+    return () => { active = false; };
+  }, [commodity, clientId]);
 
-  const addBuyer = (event) => {
-    event.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    setBuyers((current) => [{
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      name: name.trim(), phone: phone.trim(), type, commodity, market,
-    }, ...current]);
-    setName('');
-    setPhone('');
+  const smsText = (order) => {
+    if (order.sms_status === 'accepted') return 'SMS request accepted by provider';
+    if (order.sms_status === 'failed') return 'SMS failed: check phone/provider settings';
+    return 'SMS not sent: provider is not configured';
   };
-  const matching = buyers.filter((buyer) =>
-    buyer.commodity?.toLowerCase() === commodity.toLowerCase()
-    && buyer.market?.toLowerCase() === market.toLowerCase()
-  );
+
+  const placeRequest = async (event) => {
+    event.preventDefault();
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const result = await agriApi.createBuyerOrder({
+        ...form,
+        client_id: clientId,
+        commodity,
+        market,
+        quantity_quintals: form.request_type === 'crop_purchase' ? Number(form.quantity_quintals) : null,
+      });
+      setOrders((current) => [result.order, ...current.filter((item) => item.id !== result.order.id)]);
+      setMessage(`Request ${result.order.id} created. ${smsText(result.order)}.`);
+      setForm((current) => ({ ...current, buyer_phone: '', note: '', sms_consent: false }));
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  };
+
+  const cancelRequest = async (orderId) => {
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const result = await agriApi.cancelBuyerOrder(orderId, clientId);
+      setOrders((current) => current.map((item) => item.id === orderId ? result.order : item));
+      setMessage(`Request ${orderId} cancelled. ${smsText(result.order)}.`);
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  };
 
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <div>
         <p className="text-sm font-semibold text-emerald-700">{commodity} · {market}</p>
-        <h1 className="mt-1 text-3xl font-extrabold text-[#21392c]">Buyer directory</h1>
-        <p className="mt-1 text-sm text-slate-600">Save and find buyers for your crop in your selected district.</p>
+        <h1 className="mt-1 text-3xl font-extrabold text-[#21392c]">Buyer &amp; company directory</h1>
+        <p className="mt-1 text-sm text-slate-600">Compare crop-market opportunities, browse public real-estate company contacts, and send a request by SMS.</p>
       </div>
-      <form onSubmit={addBuyer} className="grid grid-cols-1 gap-4 rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
-        <label className="text-sm font-semibold text-slate-700">Buyer name
-          <input required value={name} onChange={(e) => setName(e.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
-        </label>
-        <label className="text-sm font-semibold text-slate-700">Phone / WhatsApp
-          <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
-        </label>
-        <label className="text-sm font-semibold text-slate-700">Buyer type
-          <select value={type} onChange={(e) => setType(e.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600">
-            <option>Trader</option><option>Wholesaler</option><option>Processor / mill</option><option>FPO / cooperative</option>
-          </select>
-        </label>
-        <button type="submit" className="self-end rounded-xl bg-[#21875b] px-4 py-2.5 font-bold text-white transition hover:bg-[#176d49]">Save buyer</button>
-      </form>
+
+      {(error || message) && <div role="status" className={`rounded-xl border p-3 text-sm ${error ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-900'}`}>{error || message}</div>}
+
       <section className="rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm">
-        <h2 className="mb-4 text-lg font-bold text-[#21392c]">Buyers for {commodity} in {market} <span className="text-sm font-semibold text-slate-500">({matching.length})</span></h2>
-        {matching.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-[#cbd9c4] bg-[#f7faf4] p-5 text-sm text-slate-600">No buyers saved for this crop and district yet. Add a buyer above; contacts stay in this browser.</p>
-        ) : (
-          <div className="grid gap-3 md:grid-cols-2">
-            {matching.map((buyer) => (
-              <article key={buyer.id} className="flex items-center justify-between gap-3 rounded-xl border border-[#e1eadb] bg-[#f8fbf5] p-4">
-                <div><h3 className="font-bold text-[#25392d]">{buyer.name}</h3><p className="mt-1 text-sm text-slate-600">{buyer.type} · {buyer.commodity} · {buyer.market}</p><a className="mt-2 inline-block font-semibold text-emerald-800 underline" href={`tel:${buyer.phone}`}>{buyer.phone}</a></div>
-                <button type="button" onClick={() => setBuyers((current) => current.filter((item) => item.id !== buyer.id))} className="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50">Remove</button>
-              </article>
-            ))}
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div><h2 className="text-lg font-extrabold text-[#21392c]">Market rates by crop</h2><p className="mt-1 text-xs text-slate-600">Choose a crop to compare mandi rates. These are market records, not named buyer companies.</p></div>
+          <div className="flex flex-wrap items-center gap-2">
+            <label htmlFor="buyer-crop-select" className="text-sm font-semibold text-slate-700">Choose crop</label>
+            <select id="buyer-crop-select" value={commodity} onChange={(event) => onCommodityChange(event.target.value)} className="min-w-40 rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2 text-sm font-semibold text-[#26382d] outline-none focus:border-emerald-600">
+              {(crops.length ? crops : [commodity]).map((crop) => <option key={crop} value={crop}>{crop}</option>)}
+            </select>
+            <span className="rounded-full bg-amber-50 px-3 py-1 text-[11px] font-bold text-amber-800">SIMULATED DATA</span>
           </div>
-        )}
+        </div>
+        {dataNotice && <p className="mt-3 rounded-lg bg-amber-50/70 p-3 text-xs leading-relaxed text-amber-900">{dataNotice}</p>}
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {opportunities.map((item) => (
+            <article key={item.market} className="rounded-xl border border-[#e1eadb] bg-[#f8fbf5] p-4">
+              <div className="flex items-start justify-between gap-2"><div><h3 className="font-bold text-[#25392d]">{item.market_name}</h3><p className="text-xs text-slate-500">{item.district}</p></div><span className="rounded-full bg-white px-2 py-1 text-[10px] font-bold text-amber-700">{item.data_status?.replace(/_/g, ' ')}</span></div>
+              <p className="mt-3 text-sm text-slate-700">{commodity} modal price: <strong>₹{item.modal_price_rs_per_quintal?.toLocaleString('en-IN') ?? '—'}/qtl</strong></p>
+              <p className="mt-1 text-xs text-slate-500">Arrivals: {item.arrival_tonnes?.toLocaleString('en-IN') ?? '—'} tonnes · Record date: {item.latest_date}</p>
+              <button type="button" onClick={() => setForm((current) => ({ ...current, request_type: 'crop_purchase', company_name: `${item.market} market buyer` }))} className="mt-3 rounded-lg border border-[#cfe1c7] bg-white px-3 py-1.5 text-xs font-bold text-[#28734e] hover:bg-[#f0f8eb]">Use as crop-market lead</button>
+            </article>
+          ))}
+          {!opportunities.length && <p className="text-sm text-slate-500">No dataset market records are available for this crop.</p>}
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="text-lg font-extrabold text-[#21392c]">Real-estate company directory</h2><p className="mt-1 text-xs text-slate-600">Public company websites. These firms are not confirmed crop buyers; verify interest and the right contact before sending a request.</p></div><span className="rounded-full bg-sky-50 px-3 py-1 text-[11px] font-bold text-sky-800">Official contact links</span></div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {companyDirectory.map((company) => (
+            <article key={company.name} className="rounded-xl border border-[#e1eadb] bg-[#f8fbf5] p-4">
+              <h3 className="font-bold text-[#25392d]">{company.name}</h3><p className="mt-1 text-xs text-emerald-800">{company.type}</p><p className="mt-2 min-h-9 text-xs leading-relaxed text-slate-600">{company.hint}</p>
+              <div className="mt-3 flex flex-wrap gap-2"><a href={company.url} target="_blank" rel="noreferrer" className="rounded-lg border border-[#cfe1c7] bg-white px-3 py-1.5 text-xs font-bold text-[#28734e]">Official contact page ↗</a><button type="button" onClick={() => setForm((current) => ({ ...current, company_name: company.name, request_type: 'real_estate_enquiry' }))} className="rounded-lg bg-[#21875b] px-3 py-1.5 text-xs font-bold text-white">Choose company</button></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <form onSubmit={placeRequest} className="space-y-4 rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm">
+        <div><h2 className="text-lg font-extrabold text-[#21392c]">Send a buyer request</h2><p className="mt-1 text-xs text-slate-600">The SMS goes to the number you enter only after you confirm the recipient agreed to receive it.</p></div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="text-sm font-semibold text-slate-700">Company / buyer name
+            <input list="buyer-company-options" required minLength={2} maxLength={120} value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+            <datalist id="buyer-company-options">{companyDirectory.map((company) => <option key={company.name} value={company.name} />)}</datalist>
+          </label>
+          <label className="text-sm font-semibold text-slate-700">Buyer phone number
+            <input required type="tel" inputMode="tel" autoComplete="tel" placeholder="10-digit number or +91..." value={form.buyer_phone} onChange={(e) => setForm({ ...form, buyer_phone: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+          </label>
+          <label className="text-sm font-semibold text-slate-700">Request type
+            <select value={form.request_type} onChange={(e) => setForm({ ...form, request_type: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600"><option value="crop_purchase">Crop purchase enquiry</option><option value="real_estate_enquiry">Real-estate / land enquiry</option></select>
+          </label>
+          {form.request_type === 'crop_purchase' ? (
+            <label className="text-sm font-semibold text-slate-700">Quantity (quintals)
+              <input required type="number" min="0.1" step="0.1" value={form.quantity_quintals} onChange={(e) => setForm({ ...form, quantity_quintals: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+            </label>
+          ) : (
+            <label className="text-sm font-semibold text-slate-700">Property / land details
+              <input maxLength={240} placeholder="District, land size, or enquiry" value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+            </label>
+          )}
+        </div>
+        {form.request_type === 'crop_purchase' && <label className="block max-w-2xl text-sm font-semibold text-slate-700">Additional note (optional)<input maxLength={240} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" /></label>}
+        <label className="flex items-start gap-2 text-xs leading-relaxed text-slate-600"><input type="checkbox" required checked={form.sms_consent} onChange={(e) => setForm({ ...form, sms_consent: e.target.checked })} className="mt-0.5 accent-emerald-700" />I have permission to send an order/enquiry SMS to this number. If I cancel, the app will send a cancellation SMS too.</label>
+        <button disabled={busy} type="submit" className="rounded-xl bg-[#21875b] px-5 py-2.5 font-bold text-white transition hover:bg-[#176d49] disabled:opacity-60">{busy ? 'Sending request…' : 'Send request & SMS'}</button>
+      </form>
+
+      <section className="rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm">
+        <h2 className="mb-4 text-lg font-bold text-[#21392c]">My requests <span className="text-sm font-semibold text-slate-500">({orders.length})</span></h2>
+        {!orders.length ? <p className="rounded-xl border border-dashed border-[#cbd9c4] bg-[#f7faf4] p-5 text-sm text-slate-600">No buyer requests sent yet.</p> : <div className="grid gap-3 md:grid-cols-2">{orders.map((order) => (
+          <article key={order.id} className="rounded-xl border border-[#e1eadb] bg-[#f8fbf5] p-4">
+            <div className="flex items-start justify-between gap-3"><div><h3 className="font-bold text-[#25392d]">{order.company_name}</h3><p className="mt-1 text-xs text-slate-600">{order.request_type === 'crop_purchase' ? `${order.commodity} · ${order.quantity_quintals} qtl · ${order.market}` : 'Real-estate / land enquiry'}</p><p className="mt-2 text-xs text-slate-500">Ref: {order.id} · {order.status}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${order.sms_status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : order.sms_status === 'failed' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}`}>{smsText(order)}</span></div>
+            {order.status !== 'CANCELLED' && <button disabled={busy} type="button" onClick={() => cancelRequest(order.id)} className="mt-3 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60">Cancel request &amp; notify buyer</button>}
+          </article>
+        ))}</div>}
       </section>
     </div>
   );
@@ -296,6 +383,7 @@ export function DataManagementPage() {
 
 // 3. PRICE FORECASTING
 export function PriceForecastingPage({ commodity, market, crops = [], markets = [], onCommodityChange, onMarketChange }) {
+  const { t } = useTranslation();
   const [horizon, setHorizon] = useState(7);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -314,7 +402,7 @@ export function PriceForecastingPage({ commodity, market, crops = [], markets = 
   const selectors = (
     <div className="mb-4 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2">
       <label className="block text-xs">
-        <span className="font-semibold text-navy-900">Choose your district / market</span>
+        <span className="font-semibold text-navy-900">{t('Choose your district / market')}</span>
         <select aria-label="Choose district for crop price forecast" value={market} onChange={(event) => onMarketChange?.(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-navy-900 focus:border-emerald-600 focus:outline-none">
           {markets.map((item) => {
             const value = typeof item === 'string' ? item : item.market;
@@ -324,7 +412,7 @@ export function PriceForecastingPage({ commodity, market, crops = [], markets = 
         </select>
       </label>
       <label className="block text-xs">
-        <span className="font-semibold text-navy-900">Choose crop</span>
+        <span className="font-semibold text-navy-900">{t('Choose crop')}</span>
         <select aria-label="Choose crop for price forecast" value={commodity} onChange={(event) => onCommodityChange?.(event.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-navy-900 focus:border-emerald-600 focus:outline-none">
           {crops.map((item) => {
             const value = typeof item === 'string' ? item : item.commodity;
@@ -335,7 +423,7 @@ export function PriceForecastingPage({ commodity, market, crops = [], markets = 
     </div>
   );
 
-  if (loading) return <div className="rounded-xl border border-slate-200 bg-white p-5">{selectors}<div className="p-3 text-sm text-slate-500">Training chronological ML model &amp; evaluating baseline...</div></div>;
+  if (loading) return <div className="rounded-xl border border-slate-200 bg-white p-5">{selectors}<div className="p-3 text-sm text-slate-500">{t('Training chronological ML model & evaluating baseline...')}</div></div>;
   if (error) return <div className="rounded-xl border border-slate-200 bg-white p-5">{selectors}<div className="rounded-xl bg-rose-50 p-4 text-sm text-rose-700">{error}</div></div>;
 
   const combined = [
@@ -356,30 +444,30 @@ export function PriceForecastingPage({ commodity, market, crops = [], markets = 
   return (
     <div className="space-y-5">
       <SectionCard
-        title={`Crop Price Forecasting — ${commodity} @ ${market}`}
+        title={`${t('Crop Price Forecasting')} — ${t(commodity)} @ ${market}`}
         subtitle={`${data.model_name} vs ${data.baseline_model}`}
         badge={`Horizon: ${horizon} Days`}
       >
         {selectors}
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs">
-            <span className="font-semibold text-navy-900">Forecast Horizon:</span>
+            <span className="font-semibold text-navy-900">{t('Forecast Horizon:')}</span>
             {[7, 14, 21].map((h) => (
               <button
                 key={h}
                 onClick={() => setHorizon(h)}
                 className={`rounded-lg px-3 py-1.5 font-semibold ${
-                  horizon === h ? 'bg-navy-900 text-white' : 'bg-sky-50 text-navy-800 hover:bg-sky-100'
+                  horizon === h ? 'forecast-horizon-active bg-navy-900 text-white' : 'bg-sky-50 text-navy-800 hover:bg-sky-100'
                 }`}
               >
-                {h} Days
+                {h} {t('Days')}
               </button>
             ))}
           </div>
           <div className="flex items-center gap-3 text-xs">
-            <span>Model MAE: <strong className="text-emerald-700">₹{data.metrics.model_mae}</strong></span>
-            <span>Naive MAE: <strong className="text-slate-700">₹{data.metrics.naive_mae}</strong></span>
-            <StatusPill status={`Reliability: ${data.metrics.prediction_reliability}`} />
+            <span>{t('Model MAE')}: <strong className="text-emerald-700">₹{data.metrics.model_mae}</strong></span>
+            <span>{t('Naive MAE')}: <strong className="text-slate-700">₹{data.metrics.naive_mae}</strong></span>
+            <StatusPill status={`${t('Reliability')}: ${data.metrics.prediction_reliability}`} />
           </div>
         </div>
 
@@ -390,7 +478,7 @@ export function PriceForecastingPage({ commodity, market, crops = [], markets = 
               <XAxis dataKey="date" tick={{ fontSize: 11 }} />
               <YAxis tick={{ fontSize: 11 }} domain={['auto', 'auto']} />
               <Tooltip />
-              <Legend />
+              <Legend formatter={(value) => t(value)} />
               <Area type="monotone" dataKey="range" name="Estimate Interval" fill="#bbf7d0" stroke="none" fillOpacity={0.45} />
               <Line type="monotone" dataKey="historical" name="Historical (Observed/Sim)" stroke="#0a192f" strokeWidth={2.2} dot={false} />
               <Line type="monotone" dataKey="forecast" name="Modeled Future Forecast" stroke="#16a34a" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} />
@@ -399,7 +487,7 @@ export function PriceForecastingPage({ commodity, market, crops = [], markets = 
         </div>
 
         <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-          <strong>Uncertainty Note:</strong> {data.uncertainty_note}
+          <strong>{t('Uncertainty Note:')}</strong> {t(data.uncertainty_note)}
         </div>
       </SectionCard>
     </div>
