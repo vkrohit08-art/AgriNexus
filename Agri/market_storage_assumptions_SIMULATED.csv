@@ -1,0 +1,151 @@
+market,commodity,storage_capacity,unit,data_status
+Hubballi,Rice,1118.84,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Maize,1410.89,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Ragi,209.24,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Jowar,231.23,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Tur,344.0,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Bengal Gram,173.83,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Green Gram,96.87,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Groundnut,201.01,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Soybean,274.66,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Cotton,367.17,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Sugarcane,958.34,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Onion,544.29,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Tomato,854.79,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Potato,598.16,tonnes,SIMULATED_ASSUMPTION
+Hubballi,Green Chilli,296.69,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Rice,1205.56,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Maize,1409.09,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Ragi,420.59,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Jowar,418.79,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Tur,223.33,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Bengal Gram,454.29,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Green Gram,237.88,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Groundnut,336.2,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Soybean,309.46,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Cotton,425.94,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Sugarcane,2732.1,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Onion,566.06,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Tomato,1170.4,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Potato,776.18,tonnes,SIMULATED_ASSUMPTION
+Bengaluru,Green Chilli,257.99,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Rice,628.75,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Maize,863.03,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Ragi,355.03,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Jowar,309.37,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Tur,292.73,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Bengal Gram,375.02,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Green Gram,113.87,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Groundnut,375.63,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Soybean,439.73,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Cotton,306.47,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Sugarcane,796.67,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Onion,456.01,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Tomato,732.86,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Potato,282.37,tonnes,SIMULATED_ASSUMPTION
+Belagavi,Green Chilli,243.84,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Rice,788.57,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Maize,719.29,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Ragi,249.26,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Jowar,272.35,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Tur,263.75,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Bengal Gram,300.33,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Green Gram,139.63,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Groundnut,359.87,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Soybean,389.18,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Cotton,211.75,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Sugarcane,1250.84,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Onion,371.24,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Tomato,652.69,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Potato,277.13,tonnes,SIMULATED_ASSUMPTION
+Davanagere,Green Chilli,136.11,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Rice,754.67,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Maize,919.91,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Ragi,417.77,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Jowar,245.34,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Tur,292.82,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Bengal Gram,306.36,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Green Gram,131.87,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Groundnut,454.23,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Soybean,524.82,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Cotton,479.17,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Sugarcane,1523.17,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Onion,439.31,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Tomato,430.91,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Potato,503.52,tonnes,SIMULATED_ASSUMPTION
+Mysuru,Green Chilli,183.69,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Rice,498.77,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Maize,388.97,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Ragi,287.85,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Jowar,275.14,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Tur,236.63,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Bengal Gram,168.77,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Green Gram,154.25,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Groundnut,198.01,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Soybean,356.76,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Cotton,295.18,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Sugarcane,773.55,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Onion,233.61,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Tomato,511.66,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Potato,191.93,tonnes,SIMULATED_ASSUMPTION
+Shivamogga,Green Chilli,95.48,tonnes,SIMULATED_ASSUMPTION
+Ballari,Rice,504.21,tonnes,SIMULATED_ASSUMPTION
+Ballari,Maize,932.51,tonnes,SIMULATED_ASSUMPTION
+Ballari,Ragi,318.64,tonnes,SIMULATED_ASSUMPTION
+Ballari,Jowar,251.62,tonnes,SIMULATED_ASSUMPTION
+Ballari,Tur,153.21,tonnes,SIMULATED_ASSUMPTION
+Ballari,Bengal Gram,169.65,tonnes,SIMULATED_ASSUMPTION
+Ballari,Green Gram,139.5,tonnes,SIMULATED_ASSUMPTION
+Ballari,Groundnut,156.57,tonnes,SIMULATED_ASSUMPTION
+Ballari,Soybean,401.11,tonnes,SIMULATED_ASSUMPTION
+Ballari,Cotton,358.74,tonnes,SIMULATED_ASSUMPTION
+Ballari,Sugarcane,1027.4,tonnes,SIMULATED_ASSUMPTION
+Ballari,Onion,397.49,tonnes,SIMULATED_ASSUMPTION
+Ballari,Tomato,570.68,tonnes,SIMULATED_ASSUMPTION
+Ballari,Potato,407.16,tonnes,SIMULATED_ASSUMPTION
+Ballari,Green Chilli,191.32,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Rice,480.8,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Maize,625.18,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Ragi,264.51,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Jowar,290.73,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Tur,199.27,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Bengal Gram,144.47,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Green Gram,92.94,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Groundnut,122.77,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Soybean,323.59,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Cotton,419.2,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Sugarcane,1413.75,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Onion,283.85,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Tomato,346.95,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Potato,279.58,tonnes,SIMULATED_ASSUMPTION
+Vijayapura,Green Chilli,167.32,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Rice,590.28,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Maize,695.77,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Ragi,315.71,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Jowar,236.72,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Tur,212.14,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Bengal Gram,227.49,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Green Gram,161.14,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Groundnut,188.0,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Soybean,323.99,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Cotton,320.44,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Sugarcane,1531.84,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Onion,417.49,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Tomato,520.31,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Potato,248.95,tonnes,SIMULATED_ASSUMPTION
+Kalaburagi,Green Chilli,99.33,tonnes,SIMULATED_ASSUMPTION
+Kolar,Rice,686.73,tonnes,SIMULATED_ASSUMPTION
+Kolar,Maize,481.4,tonnes,SIMULATED_ASSUMPTION
+Kolar,Ragi,208.66,tonnes,SIMULATED_ASSUMPTION
+Kolar,Jowar,227.1,tonnes,SIMULATED_ASSUMPTION
+Kolar,Tur,264.27,tonnes,SIMULATED_ASSUMPTION
+Kolar,Bengal Gram,285.63,tonnes,SIMULATED_ASSUMPTION
+Kolar,Green Gram,132.05,tonnes,SIMULATED_ASSUMPTION
+Kolar,Groundnut,382.07,tonnes,SIMULATED_ASSUMPTION
+Kolar,Soybean,441.28,tonnes,SIMULATED_ASSUMPTION
+Kolar,Cotton,225.43,tonnes,SIMULATED_ASSUMPTION
+Kolar,Sugarcane,857.2,tonnes,SIMULATED_ASSUMPTION
+Kolar,Onion,546.76,tonnes,SIMULATED_ASSUMPTION
+Kolar,Tomato,462.75,tonnes,SIMULATED_ASSUMPTION
+Kolar,Potato,241.1,tonnes,SIMULATED_ASSUMPTION
+Kolar,Green Chilli,154.64,tonnes,SIMULATED_ASSUMPTION

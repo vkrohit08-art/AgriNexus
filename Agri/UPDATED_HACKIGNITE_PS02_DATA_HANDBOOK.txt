@@ -1,0 +1,127 @@
+HACKIGNITE 1.0 — PS02 DATA & IMPLEMENTATION HANDBOOK
+Agricultural Supply-Demand Mismatch & Price Volatility Prediction Engine
+Package revision: Expanded Karnataka crop and market starter edition
+Prepared: 12 December 2026
+
+1. WHAT THE OFFICIAL PROBLEM STATEMENT REQUIRES
+- Import CSV records with commodity, market location, date, modal price and arrival quantity.
+- Handle missing values and standardize units.
+- Forecast multi-day prices for selected crops across at least three regional markets.
+- Compare forecasts against a naive baseline on held-out dates.
+- Detect surplus and shortage using explicit demand and storage-capacity parameters.
+- Recommend selling markets after transport cost per quintal.
+- Support what-if scenarios such as +30% arrivals or +20% demand shift.
+- Visualize historical/forecast curves, comparisons, alerts and uncertainty.
+- Clearly distinguish observed history from modeled forecasts.
+The brief suggests a 1–2 crop, 3-market MVP for the 24-hour build. This expanded package is a development/test dataset, not a requirement to model all crops.
+
+2. EXPANDED CROP LIST
+15 crops included: Rice, Maize, Ragi, Jowar, Tur, Bengal Gram, Green Gram,
+Groundnut, Soybean, Cotton, Sugarcane, Onion, Tomato, Potato, Green Chilli.
+The selection spans cereals, millets, pulses, oilseeds, commercial crops,
+vegetables and spice/vegetable crops. It is a practical Karnataka-oriented
+starter list, not a claim that every crop is traded every day in every listed mandi.
+Karnataka Economic Survey / official agriculture statistics should be used to
+validate crop relevance and production by year/district.
+
+3. EXPANDED MARKET LIST
+Hubballi, Bengaluru, Belagavi, Davanagere, Mysuru, Shivamogga, Ballari,
+Vijayapura, Kalaburagi and Kolar.
+These are candidate market locations for the prototype. Verify the exact
+AGMARKNET mandi/APMC market name and crop/date coverage before joining
+official data. City/district names in this package are not proof of a specific
+registered mandi.
+
+4. DATA STATUS — READ BEFORE USING
+The daily prices and arrivals in this ZIP are SYNTHETIC / SIMULATED.
+They are not AGMARKNET, CEDA, e-NAM or government observations.
+Transport costs, demand and storage capacity are also simulated assumptions.
+Never present these values as actual records, never claim real-world accuracy
+from them, and never mix them with observed data without a source/status column.
+They are suitable for UI development, pipeline tests, demo flows and simulation.
+For final model evaluation, replace with verified historical data.
+
+5. FILE GUIDE
+- all_crops_market_prices_SIMULATED.csv: daily min/max/modal prices.
+- all_crops_market_arrivals_SIMULATED.csv: daily arrivals.
+- all_crops_combined_ML_dataset_SIMULATED.csv: joined price + arrival table.
+- <crop>_prices_SIMULATED.csv and <crop>_arrivals_SIMULATED.csv: crop-specific files.
+- crop_master.csv: crop categories, seasons and illustrative generator baselines.
+- market_master.csv: candidate market/district/region reference.
+- transport_cost_assumptions_SIMULATED.csv: directed pairwise cost assumptions.
+- market_demand_assumptions_SIMULATED.csv: estimated daily demand assumptions.
+- market_storage_assumptions_SIMULATED.csv: storage capacity assumptions.
+- data_source_register.csv: source and validation plan.
+
+6. DATA DICTIONARY / UNITS
+date: ISO YYYY-MM-DD.
+modal_price_rs_per_quintal: INR per quintal.
+min_price_rs_per_quintal / max_price_rs_per_quintal: INR per quintal.
+arrival_quantity: tonnes; arrival_unit identifies unit.
+market/district/commodity: categorical identifiers.
+data_status: mandatory provenance marker.
+Do not combine kilograms, quintals and tonnes without explicit conversion.
+1 tonne = 10 quintals; 1 quintal = 100 kg.
+
+7. RECOMMENDED 24-HOUR MVP
+Keep the first model narrow: Onion and Tomato across three verified markets.
+Choose markets only after confirming sufficient overlapping dates and records.
+Ingest CSV -> validate schema -> normalize units -> handle missing values ->
+time-based train/test split -> naive baseline -> model -> error metrics ->
+mismatch rules -> net-revenue recommendation -> what-if simulation -> dashboard.
+Expand to more crops/markets only after the core pipeline is reliable.
+
+8. MODEL EVALUATION
+Use chronological split; never randomly shuffle time-series rows.
+Keep the latest continuous dates as holdout test data.
+Compare at least a naive last-observation or seasonal-naive baseline with the
+chosen model. Report MAE and RMSE per crop/market and overall.
+Do not report training fit as test accuracy. Avoid data leakage from future
+prices/arrivals into features for earlier prediction dates.
+Show uncertainty or clearly state that forecast values are estimates.
+
+9. MISMATCH AND RECOMMENDATION LOGIC
+Surplus/shortage requires explicit demand and storage values. Mark whether these
+are observed, user-entered or assumed. A simple starting measure:
+supply_gap = expected_available_supply - estimated_demand.
+Use storage capacity as a separate constraint/alert, not as a substitute for demand.
+Net revenue per quintal = expected selling price - transport cost per quintal.
+If transport cost is estimated, label the recommendation accordingly.
+What-if controls can vary arrivals (+30%) or demand (+20%) and recompute alerts.
+
+10. DATA CLEANING CHECKLIST
+- Validate date parsing and required columns.
+- Normalize crop/market names using controlled master tables.
+- Check duplicates on date + market + crop.
+- Check price values are positive and min <= modal <= max.
+- Preserve missing arrivals as missing; do not silently convert to zero.
+- Convert all arrivals to a common unit.
+- Track source URL, download date, retrieval date range and licence/attribution.
+- Keep observed, synthetic and forecast records distinguishable.
+
+11. RECOMMENDED REAL DATA SOURCES
+- CEDA Agri Market Data portal: https://agmarknet.ceda.ashoka.edu.in/
+- CEDA API documentation: https://api.ceda.ashoka.edu.in/documentation/
+- Government of India Open Government Data / AGMARKNET catalogue:
+  https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi
+- Karnataka Economic Survey and Directorate of Economics & Statistics for crop relevance/production.
+- IMD gridded rainfall data for optional weather extension.
+Check data terms, attribution, coverage, units and API limits before use.
+
+12. OFFICIAL EVALUATION WEIGHTS IN THE PS02 BRIEF
+Forecast accuracy vs baseline: 25%
+Supply-demand mismatch detection: 25%
+Decision support & what-if simulation: 20%
+Data cleaning & reliability: 15%
+Explainability & visualization: 15%
+
+13. TEAM TASK SPLIT (SUGGESTED)
+Member 1: source verification, CSV ingestion, cleaning and provenance.
+Member 2: forecasting, baseline comparison and metrics.
+Member 3: mismatch logic, transport/revenue recommendation and scenarios.
+Member 4 (if present): dashboard, charts, integration and demo narrative.
+
+14. JUDGE DEMO SAFETY
+Show one clearly labelled synthetic demo scenario if official data is unavailable.
+Explain what is simulated, what is observed and what is forecast.
+Do not imply live AGMARKNET/eNAM integration unless it is actually implemented.

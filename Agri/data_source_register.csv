@@ -1,0 +1,6 @@
+data_component,recommended_source,action,data_quality_note
+Price and arrival history,AGMARKNET / CEDA,Replace demo time series with verified downloaded records,Official/research source; check coverage and licence
+Crop selection,Karnataka Economic Survey / Agriculture Department,"Crop list includes cereals, pulses, oilseeds, commercial and horticulture crops",Reference list; crop-market availability varies
+Rainfall,India Meteorological Department,Optional extension only,Use actual district/date data if available
+Transport costs,Team field quotations or documented estimates,Replace simulated matrix with actual quotes,Current package values are assumptions only
+Demand and storage,Market/APMC/FPO interviews or documented estimates,Replace simulated values with validated capacity/demand,Current package values are assumptions only

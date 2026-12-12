@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: agrimind-backend
+    runtime: python
+    plan: free
+    rootDir: Agri/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+
+  - type: web
+    name: agrimind-frontend
+    runtime: static
+    rootDir: Agri/frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: agrimind-backend
+          property: url

@@ -1,0 +1,151 @@
+market,commodity,estimated_daily_demand,unit,data_status
+Hubballi,Rice,179.82,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Maize,205.1,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Ragi,60.09,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Jowar,57.33,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Tur,51.32,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Bengal Gram,56.93,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Green Gram,34.8,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Groundnut,62.09,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Soybean,57.06,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Cotton,87.81,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Sugarcane,236.15,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Onion,98.44,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Tomato,113.9,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Potato,61.1,tonnes_per_day,SIMULATED_ASSUMPTION
+Hubballi,Green Chilli,31.36,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Rice,235.39,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Maize,251.0,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Ragi,73.7,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Jowar,79.77,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Tur,49.35,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Bengal Gram,55.94,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Green Gram,30.96,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Groundnut,91.27,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Soybean,76.48,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Cotton,122.99,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Sugarcane,368.92,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Onion,150.6,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Tomato,130.27,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Potato,115.7,tonnes_per_day,SIMULATED_ASSUMPTION
+Bengaluru,Green Chilli,63.03,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Rice,150.45,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Maize,139.54,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Ragi,65.37,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Jowar,41.29,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Tur,35.93,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Bengal Gram,42.26,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Green Gram,28.84,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Groundnut,45.74,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Soybean,50.96,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Cotton,53.74,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Sugarcane,198.88,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Onion,93.63,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Tomato,83.8,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Potato,70.13,tonnes_per_day,SIMULATED_ASSUMPTION
+Belagavi,Green Chilli,36.21,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Rice,128.14,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Maize,125.57,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Ragi,61.62,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Jowar,48.28,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Tur,42.04,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Bengal Gram,53.47,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Green Gram,23.32,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Groundnut,41.35,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Soybean,53.11,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Cotton,72.42,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Sugarcane,205.51,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Onion,70.11,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Tomato,73.58,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Potato,64.9,tonnes_per_day,SIMULATED_ASSUMPTION
+Davanagere,Green Chilli,30.72,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Rice,159.17,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Maize,188.21,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Ragi,60.85,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Jowar,53.88,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Tur,47.57,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Bengal Gram,48.29,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Green Gram,27.14,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Groundnut,52.57,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Soybean,61.0,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Cotton,68.17,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Sugarcane,245.97,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Onion,99.28,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Tomato,97.89,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Potato,79.38,tonnes_per_day,SIMULATED_ASSUMPTION
+Mysuru,Green Chilli,42.78,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Rice,95.56,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Maize,101.37,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Ragi,45.56,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Jowar,31.83,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Tur,33.62,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Bengal Gram,44.12,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Green Gram,21.29,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Groundnut,40.41,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Soybean,45.23,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Cotton,61.15,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Sugarcane,153.53,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Onion,60.72,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Tomato,82.8,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Potato,54.05,tonnes_per_day,SIMULATED_ASSUMPTION
+Shivamogga,Green Chilli,29.49,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Rice,114.15,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Maize,148.65,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Ragi,55.25,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Jowar,34.14,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Tur,37.52,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Bengal Gram,48.84,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Green Gram,23.02,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Groundnut,54.2,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Soybean,58.52,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Cotton,51.15,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Sugarcane,156.65,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Onion,87.61,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Tomato,78.28,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Potato,49.72,tonnes_per_day,SIMULATED_ASSUMPTION
+Ballari,Green Chilli,35.69,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Rice,96.9,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Maize,97.8,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Ragi,39.76,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Jowar,33.82,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Tur,27.95,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Bengal Gram,40.88,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Green Gram,24.16,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Groundnut,41.27,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Soybean,48.02,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Cotton,61.39,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Sugarcane,146.54,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Onion,58.73,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Tomato,67.62,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Potato,51.11,tonnes_per_day,SIMULATED_ASSUMPTION
+Vijayapura,Green Chilli,32.45,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Rice,86.39,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Maize,101.92,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Ragi,56.51,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Jowar,43.83,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Tur,31.58,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Bengal Gram,47.81,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Green Gram,25.34,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Groundnut,38.98,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Soybean,55.43,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Cotton,59.47,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Sugarcane,226.0,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Onion,70.38,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Tomato,94.63,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Potato,53.0,tonnes_per_day,SIMULATED_ASSUMPTION
+Kalaburagi,Green Chilli,28.72,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Rice,99.71,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Maize,113.33,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Ragi,49.09,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Jowar,43.82,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Tur,35.39,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Bengal Gram,51.23,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Green Gram,28.38,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Groundnut,54.84,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Soybean,66.48,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Cotton,55.37,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Sugarcane,195.5,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Onion,67.88,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Tomato,70.2,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Potato,48.62,tonnes_per_day,SIMULATED_ASSUMPTION
+Kolar,Green Chilli,37.2,tonnes_per_day,SIMULATED_ASSUMPTION

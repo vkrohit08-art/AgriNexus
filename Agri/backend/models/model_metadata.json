@@ -1,0 +1,242 @@
+{
+  "selected_model": "HistGradientBoostingRegressor (Tuned)",
+  "hyperparameters": {
+    "max_iter": 300,
+    "learning_rate": 0.05,
+    "max_depth": 8,
+    "min_samples_leaf": 20,
+    "l2_regularization": 1.0
+  },
+  "numeric_features": [
+    "lag_1",
+    "lag_3",
+    "lag_7",
+    "lag_14",
+    "roll_mean_7",
+    "roll_std_7",
+    "roll_mean_14",
+    "arrival_lag_1",
+    "arrival_roll_7",
+    "demand_tonnes",
+    "storage_capacity_tonnes",
+    "supply_demand_ratio",
+    "sin_doy",
+    "cos_doy",
+    "day_of_week",
+    "month"
+  ],
+  "categorical_features": [
+    "commodity",
+    "market",
+    "region",
+    "crop_category",
+    "season"
+  ],
+  "commodities": [
+    "Bengal Gram",
+    "Cotton",
+    "Green Chilli",
+    "Green Gram",
+    "Groundnut",
+    "Jowar",
+    "Maize",
+    "Onion",
+    "Potato",
+    "Ragi",
+    "Rice",
+    "Soybean",
+    "Sugarcane",
+    "Tomato",
+    "Tur"
+  ],
+  "markets": [
+    "Ballari",
+    "Belagavi",
+    "Bengaluru",
+    "Davanagere",
+    "Hubballi",
+    "Kalaburagi",
+    "Kolar",
+    "Mysuru",
+    "Shivamogga",
+    "Vijayapura"
+  ],
+  "dataset_rows_total": 162300,
+  "train_val_rows": 148500,
+  "test_rows": 13800,
+  "train_date_range": [
+    "2023-01-15",
+    "2025-09-30"
+  ],
+  "test_date_range": [
+    "2025-10-01",
+    "2025-12-31"
+  ],
+  "baselines": {
+    "naive_lag_1": {
+      "mae": 286.68,
+      "rmse": 445.76,
+      "r2": 0.97243,
+      "mape_pct": 6.17
+    },
+    "moving_avg_7": {
+      "mae": 215.77,
+      "rmse": 339.6,
+      "r2": 0.984,
+      "mape_pct": 4.62
+    }
+  },
+  "best_test_metrics": {
+    "mae": 208.48,
+    "rmse": 330.3,
+    "r2": 0.98486,
+    "mape_pct": 4.49,
+    "model": "HistGradientBoostingRegressor (Tuned)",
+    "fit_seconds": 2.73
+  },
+  "improvement_vs_naive_mae_pct": 27.28,
+  "global_residual_std": 330.0,
+  "model_comparison_test": [
+    {
+      "mae": 212.33,
+      "rmse": 332.24,
+      "r2": 0.98468,
+      "mape_pct": 4.89,
+      "model": "Ridge",
+      "fit_seconds": 0.82
+    },
+    {
+      "mae": 209.2,
+      "rmse": 330.87,
+      "r2": 0.98481,
+      "mape_pct": 4.49,
+      "model": "RandomForestRegressor",
+      "fit_seconds": 23.42
+    },
+    {
+      "mae": 208.75,
+      "rmse": 330.48,
+      "r2": 0.98484,
+      "mape_pct": 4.47,
+      "model": "ExtraTreesRegressor",
+      "fit_seconds": 7.39
+    },
+    {
+      "mae": 208.48,
+      "rmse": 330.3,
+      "r2": 0.98486,
+      "mape_pct": 4.49,
+      "model": "HistGradientBoostingRegressor (Tuned)",
+      "fit_seconds": 2.73
+    }
+  ],
+  "per_commodity_test_metrics": {
+    "Bengal Gram": {
+      "mae": 279.71,
+      "rmse": 380.7,
+      "r2": 0.60487,
+      "mape_pct": 4.28,
+      "resid_std": 380.5
+    },
+    "Cotton": {
+      "mae": 386.34,
+      "rmse": 523.93,
+      "r2": 0.32992,
+      "mape_pct": 4.4,
+      "resid_std": 514.54
+    },
+    "Green Chilli": {
+      "mae": 226.58,
+      "rmse": 302.65,
+      "r2": 0.43597,
+      "mape_pct": 4.32,
+      "resid_std": 302.31
+    },
+    "Green Gram": {
+      "mae": 422.26,
+      "rmse": 593.99,
+      "r2": 0.50533,
+      "mape_pct": 4.66,
+      "resid_std": 585.75
+    },
+    "Groundnut": {
+      "mae": 307.07,
+      "rmse": 422.9,
+      "r2": 0.48079,
+      "mape_pct": 4.34,
+      "resid_std": 422.96
+    },
+    "Jowar": {
+      "mae": 135.18,
+      "rmse": 187.42,
+      "r2": 0.5447,
+      "mape_pct": 4.29,
+      "resid_std": 186.8
+    },
+    "Maize": {
+      "mae": 96.93,
+      "rmse": 132.71,
+      "r2": 0.36344,
+      "mape_pct": 4.48,
+      "resid_std": 132.69
+    },
+    "Onion": {
+      "mae": 136.84,
+      "rmse": 189.07,
+      "r2": 0.20954,
+      "mape_pct": 4.38,
+      "resid_std": 189.13
+    },
+    "Potato": {
+      "mae": 104.1,
+      "rmse": 141.95,
+      "r2": 0.29358,
+      "mape_pct": 4.55,
+      "resid_std": 141.36
+    },
+    "Ragi": {
+      "mae": 156.5,
+      "rmse": 217.3,
+      "r2": 0.45805,
+      "mape_pct": 4.54,
+      "resid_std": 217.39
+    },
+    "Rice": {
+      "mae": 112.34,
+      "rmse": 156.36,
+      "r2": 0.20665,
+      "mape_pct": 4.59,
+      "resid_std": 156.45
+    },
+    "Soybean": {
+      "mae": 260.91,
+      "rmse": 357.97,
+      "r2": 0.36488,
+      "mape_pct": 4.53,
+      "resid_std": 358.04
+    },
+    "Sugarcane": {
+      "mae": 20.05,
+      "rmse": 26.56,
+      "r2": 0.10586,
+      "mape_pct": 4.73,
+      "resid_std": 25.42
+    },
+    "Tomato": {
+      "mae": 113.26,
+      "rmse": 154.33,
+      "r2": 0.23613,
+      "mape_pct": 4.57,
+      "resid_std": 154.41
+    },
+    "Tur": {
+      "mae": 369.09,
+      "rmse": 510.71,
+      "r2": 0.55975,
+      "mape_pct": 4.61,
+      "resid_std": 510.71
+    }
+  },
+  "model_file": "price_forecast_pipeline.joblib",
+  "training_duration_seconds": 84.08
+}

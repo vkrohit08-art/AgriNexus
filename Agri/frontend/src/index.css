@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .nexus-glass {
+    background: linear-gradient(145deg, rgba(10, 31, 28, 0.78), rgba(6, 18, 36, 0.88));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+  }
+  .nexus-glass-hover {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+  .nexus-glass-hover:hover {
+    border-color: rgba(74, 222, 128, 0.45);
+    box-shadow: 0 14px 40px -10px rgba(16, 185, 129, 0.22);
+  }
+}
+
+/* Leaflet dark popup polish */
+.leaflet-container {
+  background: #071324;
+  font-family: inherit;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #061224;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(52, 211, 153, 0.35);
+  border-radius: 9999px;
+}
