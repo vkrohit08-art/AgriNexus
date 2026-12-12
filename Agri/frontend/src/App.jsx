@@ -8,6 +8,7 @@ import {
   Cpu,
   Database,
   Gauge,
+  Home,
   LayoutDashboard,
   Leaf,
   Map as MapIcon,
@@ -18,9 +19,9 @@ import {
   TrendingUp,
   Truck,
   UserCheck,
+  Users,
   X,
 } from 'lucide-react';
-import LoadingIntroPage from './components/LoadingIntroPage';
 import {
   DataManagementPage,
   OverviewPage,
@@ -45,26 +46,17 @@ import { agriApi } from './services/api';
 import NavigationBar from './components/nexus/NavigationBar';
 import Sidebar from './components/nexus/Sidebar';
 import Footer from './components/nexus/Footer';
+import { BuyersPage } from './components/CorePages';
 
 const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview Dashboard', icon: LayoutDashboard },
-  { id: 'data', label: 'Data Management', icon: Database },
-  { id: 'forecast', label: 'Price Forecasting', icon: TrendingUp },
-  { id: 'supply-demand', label: 'Supply-Demand Analysis', icon: Scale },
-  { id: 'smart-sell', label: 'Smart Selling Decisions', icon: Compass },
-  { id: 'perishability', label: 'Perishability Analysis', icon: Leaf },
-  { id: 'digital-twin', label: 'Mandi Digital Twin', icon: Cpu },
-  { id: 'saturation', label: 'Market Saturation Alerts', icon: AlertTriangle },
-  { id: 'farmer-profit', label: 'Farmer Profit Intelligence', icon: UserCheck },
-  { id: 'collective', label: 'Collective Transport', icon: Truck },
-  { id: 'xai', label: 'Explainable AI', icon: BrainCircuit },
-  { id: 'reliability', label: 'Forecast Reliability', icon: Gauge },
-  { id: 'redistribution', label: 'Crop Redistribution', icon: MapIcon },
-  { id: 'data-quality', label: 'Data Quality Monitoring', icon: ShieldCheck },
+  { id: 'overview', label: 'Home', icon: Home },
+  { id: 'forecast', label: 'Market Prices', icon: TrendingUp },
+  { id: 'supply-demand', label: 'Compare Markets', icon: Scale },
+  { id: 'smart-sell', label: 'Best Place to Sell', icon: Compass },
+  { id: 'buyers', label: 'Buyers', icon: Users },
 ];
 
 export default function App() {
-  const [showIntro, setShowIntro] = useState(true);
   const [activeTab, setActiveTab] = useState('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [crops, setCrops] = useState(['Onion', 'Tomato', 'Potato', 'Rice', 'Maize']);
@@ -86,10 +78,6 @@ export default function App() {
       .catch(() => setBackendStatus('offline'));
   }, []);
 
-  if (showIntro) {
-    return <LoadingIntroPage onComplete={() => setShowIntro(false)} />;
-  }
-
   const renderPage = () => {
     switch (activeTab) {
       case 'overview':
@@ -99,6 +87,8 @@ export default function App() {
             market={market}
             metadata={metadata}
             crops={crops}
+            markets={markets}
+            onMarketChange={setMarket}
             onNavigate={setActiveTab}
           />
         );
@@ -109,7 +99,7 @@ export default function App() {
       case 'supply-demand':
         return <SupplyDemandPage commodity={commodity} />;
       case 'smart-sell':
-        return <SmartSellingPage commodity={commodity} market={market} />;
+        return <SmartSellingPage commodity={commodity} market={market} markets={markets} onMarketChange={setMarket} />;
       case 'perishability':
         return <PerishabilityPage commodity={commodity} market={market} />;
       case 'digital-twin':
@@ -128,6 +118,8 @@ export default function App() {
         return <RedistributionPage commodity={commodity} />;
       case 'data-quality':
         return <DataQualityPage commodity={commodity} />;
+      case 'buyers':
+        return <BuyersPage commodity={commodity} market={market} />;
       default:
         return (
           <OverviewPage
@@ -135,6 +127,8 @@ export default function App() {
             market={market}
             metadata={metadata}
             crops={crops}
+            markets={markets}
+            onMarketChange={setMarket}
             onNavigate={setActiveTab}
           />
         );
@@ -142,11 +136,11 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#050d1a] text-slate-100">
+    <div className="farmer-light-ui flex min-h-screen bg-[#f0f6e9] text-[#26382d]">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-slate-950/70 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-emerald-950/30 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -157,7 +151,6 @@ export default function App() {
         onSelectTab={setActiveTab}
         sidebarOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        onReplayIntro={() => setShowIntro(true)}
         backendStatus={backendStatus}
       />
 
@@ -175,7 +168,7 @@ export default function App() {
           backendStatus={backendStatus}
         />
 
-        <main className="flex-1 p-4 sm:p-6">{renderPage()}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">{renderPage()}</main>
 
         <Footer onNavigate={setActiveTab} />
       </div>

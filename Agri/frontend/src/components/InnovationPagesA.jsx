@@ -4,7 +4,7 @@ import { agriApi } from '../services/api';
 import { SectionCard, StatusPill } from './CorePages';
 
 // MODULE 1: SMART SELL-STORE-TRANSPORT DECISION ENGINE
-export function SmartSellingPage({ commodity, market }) {
+export function SmartSellingPage({ commodity, market, markets = [], onMarketChange }) {
   const [form, setForm] = useState({
     quantity_quintals: 50,
     storage_available_quintals: 50,
@@ -40,6 +40,23 @@ export function SmartSellingPage({ commodity, market }) {
         subtitle="Evaluates Sell Now, Store & Sell Later, and Transport to Another Market side by side"
         badge="Module 1"
       >
+        <div className="mb-4 max-w-sm">
+          <label className="block text-xs">
+            <span className="font-medium text-slate-600">Your district / starting market</span>
+            <select
+              aria-label="Choose your district for Smart Sell"
+              value={market}
+              onChange={(event) => onMarketChange?.(event.target.value)}
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+            >
+              {markets.map((item) => {
+                const value = typeof item === 'string' ? item : item.market;
+                const label = typeof item === 'string' ? item : (item.district || item.market);
+                return <option key={value} value={value}>{label}</option>;
+              })}
+            </select>
+          </label>
+        </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7 mb-4">
           {[
             ['quantity_quintals', 'Quantity (qtl)'],
@@ -374,7 +391,7 @@ export function SaturationAlertsPage({ commodity }) {
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {(data?.alerts || []).map((a) => (
-          <div key={a.market} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div key={a.market} className="rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-navy-900">{a.market}</h3>

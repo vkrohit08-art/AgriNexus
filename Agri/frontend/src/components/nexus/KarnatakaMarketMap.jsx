@@ -21,6 +21,10 @@ export default function KarnatakaMarketMap({
     (m) => m.verified && typeof m.lat === 'number' && typeof m.lng === 'number'
   );
   const unverifiedMarkets = marketsMeta.filter((m) => !m.verified);
+  const matchingVerifiedCount = verifiedMarkets.filter((meta) => {
+    const status = (sdByMarket[meta.market]?.status || 'BALANCED').toUpperCase();
+    return statusFilter === 'ALL' || status.includes(statusFilter);
+  }).length;
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -111,7 +115,15 @@ export default function KarnatakaMarketMap({
         </div>
       </div>
 
-      <div ref={containerRef} className="h-80 w-full rounded-xl border border-emerald-500/25 sm:h-96" />
+      <div className="relative">
+        <div ref={containerRef} className="h-80 w-full rounded-xl border border-emerald-500/25 sm:h-96" />
+        {matchingVerifiedCount === 0 && (
+          <div className="pointer-events-none absolute inset-x-4 bottom-4 z-[400] rounded-xl border border-emerald-400/35 bg-[#061224]/90 px-3.5 py-2 text-xs text-slate-200 backdrop-blur-md">
+            No verified markets currently report <strong className="text-emerald-300">{statusFilter}</strong> status for{' '}
+            <strong className="text-white">{commodity}</strong> on the latest dataset date.
+          </div>
+        )}
+      </div>
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
         <div className="flex flex-wrap items-center gap-4">

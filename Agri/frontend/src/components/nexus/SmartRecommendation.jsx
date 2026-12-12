@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Compass, Sparkles } from 'lucide-react';
 
-export default function SmartRecommendation({ commodity, market, decision, onViewDetailed }) {
+export default function SmartRecommendation({ commodity, market, markets = [], onMarketChange, decision, onViewDetailed }) {
   const bestOpt = decision?.options
     ? [...decision.options].sort((a, b) => (b.net_revenue || 0) - (a.net_revenue || 0))[0]
     : null;
@@ -16,13 +16,25 @@ export default function SmartRecommendation({ commodity, market, decision, onVie
           <h2 className="flex items-center gap-2 text-base font-bold text-white sm:text-lg">
             <Compass className="h-5 w-5 text-emerald-400" /> Smart Market Recommendation
           </h2>
-          <p className="text-xs text-slate-300">Net-revenue optimization for {commodity} from {market}</p>
+          <p className="text-xs text-slate-300">Net-revenue optimization for {commodity}</p>
         </div>
-        {decision?.recommended_action && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-3 py-1 text-[11px] font-bold text-emerald-300">
-            <Sparkles className="h-3.5 w-3.5" /> {decision.recommended_action.replace(/_/g, ' ')}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="flex items-center gap-2 rounded-xl border border-[#d5e4cc] bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm">
+            <span>Your district</span>
+            <select aria-label="Choose district for smart market recommendation" value={market} onChange={(e) => onMarketChange?.(e.target.value)} className="max-w-40 bg-transparent text-sm font-bold text-[#25392d] outline-none">
+              {markets.map((item) => {
+                const value = typeof item === 'string' ? item : item.market;
+                const label = typeof item === 'string' ? item : (item.district || item.market);
+                return <option key={value} value={value}>{label}</option>;
+              })}
+            </select>
+          </label>
+          {decision?.recommended_action && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800">
+              <Sparkles className="h-3.5 w-3.5" /> {decision.recommended_action.replace(/_/g, ' ')}
+            </span>
+          )}
+        </div>
       </div>
 
       {!decision || !bestOpt ? (

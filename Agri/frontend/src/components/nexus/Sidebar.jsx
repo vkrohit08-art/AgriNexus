@@ -7,28 +7,27 @@ export default function Sidebar({
   onSelectTab,
   sidebarOpen,
   onClose,
-  onReplayIntro,
   backendStatus,
 }) {
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-emerald-500/20 bg-gradient-to-b from-[#041f14] via-[#06271a] to-[#061224] text-slate-100 transition-transform duration-200 lg:static lg:translate-x-0 ${
+      className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-[#dce8d4] bg-[#eaf3e2] text-[#33473a] transition-transform duration-200 lg:static lg:translate-x-0 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
     >
-      <div className="flex items-center justify-between border-b border-emerald-500/20 px-4 py-4">
+      <div className="flex items-center justify-between border-b border-[#dce8d4] px-4 py-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400 text-[#041f14] shadow-[0_0_16px_rgba(52,211,153,0.5)]">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#29b982] text-white shadow-sm">
             <Leaf className="h-5 w-5" />
           </div>
           <div>
             <div className="text-sm font-extrabold tracking-wider text-white">
-              AGRI <span className="text-emerald-400">NEXUS</span>
+              AGRI <span className="text-[#21875b]">NEXUS</span>
             </div>
-            <div className="text-[10px] text-emerald-300/80">Intelligence Console</div>
+            <div className="text-[10px] text-slate-500">Simple Market Helper</div>
           </div>
         </div>
-        <button onClick={onClose} className="text-slate-300 hover:text-white lg:hidden">
+        <button onClick={onClose} className="text-slate-500 hover:text-slate-800 lg:hidden">
           <X className="h-5 w-5" />
         </button>
       </div>
@@ -46,27 +45,21 @@ export default function Sidebar({
               }}
               className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium transition ${
                 active
-                  ? 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/50 font-semibold shadow-[0_0_18px_rgba(52,211,153,0.28)]'
-                  : 'border border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                  ? 'bg-[#d8efca] text-[#236b49] border border-[#b6d6a7] font-semibold shadow-sm'
+                  : 'border border-transparent text-slate-600 hover:bg-white/70 hover:text-[#236b49]'
               }`}
             >
-              <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-emerald-400' : 'text-emerald-300/70'}`} />
+              <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#21875b]' : 'text-[#73917a]'}`} />
               <span className="truncate">{item.label}</span>
             </button>
           );
         })}
       </nav>
 
-      <div className="border-t border-emerald-500/20 p-3 text-[11px]">
-        <button
-          onClick={onReplayIntro}
-          className="mb-2.5 w-full rounded-xl border border-emerald-400/30 bg-[#072e1e]/80 px-3 py-1.5 text-center font-medium text-emerald-200 hover:bg-[#0b422b]"
-        >
-          Replay Intro Screen
-        </button>
-        <div className="flex items-center justify-between text-slate-400">
+      <div className="border-t border-[#dce8d4] p-3 text-[11px]">
+        <div className="flex items-center justify-between text-slate-500">
           <span>Backend API</span>
-          <span className={backendStatus === 'connected' ? 'font-semibold text-emerald-400' : 'font-semibold text-rose-400'}>
+          <span className={backendStatus === 'connected' ? 'font-semibold text-emerald-700' : 'font-semibold text-rose-600'}>
             {backendStatus === 'connected' ? '● Connected' : '● Offline'}
           </span>
         </div>

@@ -4,24 +4,46 @@
 
 @layer utilities {
   .nexus-glass {
-    background: linear-gradient(145deg, rgba(10, 31, 28, 0.78), rgba(6, 18, 36, 0.88));
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(52, 211, 153, 0.22);
-    box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+    background: linear-gradient(145deg, #ffffff, #f7fbf4);
+    border: 1px solid #dce8d4;
+    box-shadow: 0 5px 18px -10px rgba(54, 92, 61, 0.2);
   }
   .nexus-glass-hover {
     transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
   .nexus-glass-hover:hover {
-    border-color: rgba(74, 222, 128, 0.45);
-    box-shadow: 0 14px 40px -10px rgba(16, 185, 129, 0.22);
+    border-color: #aacd9b;
+    box-shadow: 0 10px 26px -14px rgba(39, 117, 72, 0.38);
   }
 }
 
+body { background: #f0f6e9; }
+
+.farmer-light-ui .text-white { color: #26382d !important; }
+.farmer-light-ui .text-slate-100,
+.farmer-light-ui .text-slate-200,
+.farmer-light-ui .text-slate-300 { color: #586a5c !important; }
+.farmer-light-ui .text-slate-400 { color: #6d7c70 !important; }
+.farmer-light-ui .text-emerald-300,
+.farmer-light-ui .text-emerald-300\/80,
+.farmer-light-ui .text-cyan-200,
+.farmer-light-ui .text-cyan-300 { color: #347650 !important; }
+.farmer-light-ui .bg-emerald-500\/15,
+.farmer-light-ui .bg-emerald-500\/20,
+.farmer-light-ui .bg-cyan-500\/15 { background-color: #e3f1dc !important; }
+.farmer-light-ui .border-emerald-500\/20,
+.farmer-light-ui .border-emerald-500\/25,
+.farmer-light-ui .border-emerald-400\/25 { border-color: #dce8d4 !important; }
+.farmer-light-ui [class*="bg-[#061224]"],
+.farmer-light-ui [class*="bg-[#072e1e]"],
+.farmer-light-ui [class*="bg-[#0a192f]"],
+.farmer-light-ui [class*="bg-[#050d1a]"] { background-color: #ffffff !important; }
+.farmer-light-ui [class*="border-white/"] { border-color: #e0e9da !important; }
+.farmer-light-ui .shadow-2xl { box-shadow: 0 8px 24px -16px rgba(54, 92, 61, 0.32) !important; }
+
 /* Leaflet dark popup polish */
 .leaflet-container {
-  background: #071324;
+  background: #eef5e8;
   font-family: inherit;
 }
 
@@ -31,9 +53,9 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #061224;
+  background: #eaf2e3;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(52, 211, 153, 0.35);
+  background: rgba(47, 126, 80, 0.32);
   border-radius: 9999px;
 }

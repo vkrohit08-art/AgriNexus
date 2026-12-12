@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 const LOADING_STAGES = [
-  'Initializing Agri Intel AI...',
+  'Initializing AGRI NEXUS...',
   'Loading historical commodity price datasets...',
   'Processing market arrival quantities...',
   'Analyzing supply-demand patterns...',
@@ -78,13 +78,13 @@ export default function LoadingIntroPage({ onComplete }) {
         exiting ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Subtle farmland contour & grain grid background */}
+      {/* Uploaded satellite-agriculture background image with dark readability overlay */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-15"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.35) 0%, transparent 45%), radial-gradient(circle at 80% 75%, rgba(132, 204, 22, 0.22) 0%, transparent 45%)',
-        }}
+        className="pointer-events-none absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url('/intro-bg.jpg')" }}
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#041f14]/85 via-[#061224]/75 to-[#041f14]/90"
       />
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
@@ -109,11 +109,8 @@ export default function LoadingIntroPage({ onComplete }) {
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-xl font-bold tracking-wider text-white sm:text-2xl">
-                  AGRI INTEL AI
+                  AGRI NEXUS
                 </h1>
-                <span className="rounded-full border border-lime-400/40 bg-lime-400/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-lime-300">
-                  PS02 | HACKIGNITE 1.0
-                </span>
               </div>
               <p className="text-xs text-emerald-200/85 sm:text-sm">
                 Intelligent Agricultural Market Prediction Platform
@@ -199,7 +196,7 @@ export default function LoadingIntroPage({ onComplete }) {
                 <g transform="translate(272, 52)">
                   <rect width="98" height="116" rx="14" fill="#064e3b" stroke="#a3e635" strokeWidth="1.5" />
                   <text x="49" y="22" textAnchor="middle" fill="#d9f99d" fontSize="10" fontWeight="700">
-                    AGRI INTEL AI
+                    AGRI NEXUS
                   </text>
                   {/* Mini Price Curve: Solid History + Dashed Forecast */}
                   <polyline

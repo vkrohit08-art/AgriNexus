@@ -222,9 +222,15 @@ class AgriDataStore:
             (self.transport_df["source_market"].str.lower() == source.lower())
             & (self.transport_df["destination_market"].str.lower() == destination.lower())
         ]
-        s_coord = MARKET_COORDINATES.get(source, (14.5, 75.8))
-        d_coord = MARKET_COORDINATES.get(destination, (14.5, 75.8))
-        dist = haversine_km(s_coord[0], s_coord[1], d_coord[0], d_coord[1])
+        s_coord = MARKET_COORDINATES.get(source)
+        d_coord = MARKET_COORDINATES.get(destination)
+        # Never invent a distance from fallback coordinates. Identical
+        # fallbacks made unrelated districts appear to have the same distance.
+        dist = (
+            haversine_km(s_coord[0], s_coord[1], d_coord[0], d_coord[1])
+            if s_coord and d_coord
+            else None
+        )
         if not row.empty:
             return {
                 "cost_per_quintal": float(row.iloc[0]["estimated_transport_cost"]),
@@ -233,9 +239,9 @@ class AgriDataStore:
             }
         # Fallback proportional to distance if pair not in matrix
         return {
-            "cost_per_quintal": round(40.0 + dist * 0.45, 2),
+            "cost_per_quintal": round(40.0 + dist * 0.45, 2) if dist is not None else 0.0,
             "distance_km": dist,
-            "data_status": "DISTANCE_ESTIMATE",
+            "data_status": "DISTANCE_ESTIMATE" if dist is not None else "DISTANCE_UNAVAILABLE",
         }
 
     def get_demand(self, market: str, commodity: str) -> Dict[str, Any]:

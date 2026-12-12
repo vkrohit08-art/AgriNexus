@@ -76,7 +76,7 @@ class FarmerProfitRequest(BaseModel):
     grade: str = "A"
     storage_available_quintals: float = Field(30.0, ge=0)
     transport_budget: float = Field(25000.0, ge=0)
-    max_distance_km: float = Field(600.0, gt=0)
+    max_distance_km: float = Field(250.0, gt=0)
 
 
 class FarmerLoadItem(BaseModel):

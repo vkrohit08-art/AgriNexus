@@ -509,7 +509,8 @@ class AgriAnalyticsEngine:
             try:
                 snap = self._recent_market_snapshot(commodity, dest)
                 t_info = self.store.get_transport_cost(current_location, dest)
-                if t_info["distance_km"] > max_distance_km:
+                distance_km = t_info["distance_km"]
+                if distance_km is None or distance_km > max_distance_km:
                     continue
                 transport_cost = round(t_info["cost_per_quintal"] * quantity_qtl, 2)
                 if transport_cost > transport_budget:
@@ -518,13 +519,14 @@ class AgriAnalyticsEngine:
                 effective_price = round(snap["latest_price"] * grade_multiplier, 2)
                 gross_rev = round(quantity_qtl * effective_price, 2)
                 handling_cost = round(quantity_qtl * handling_per_qtl, 2)
-                spoilage_pct = min(40.0, perish["transit_spoilage_per_100km_pct"] * (t_info["distance_km"] / 100.0))
+                spoilage_pct = min(40.0, perish["transit_spoilage_per_100km_pct"] * (distance_km / 100.0))
                 spoilage_loss = round(gross_rev * (spoilage_pct / 100.0), 2)
                 net_rev = round(gross_rev - transport_cost - handling_cost - spoilage_loss, 2)
 
                 ranked.append({
                     "market": dest,
-                    "distance_km": t_info["distance_km"],
+                    "district": dest,
+                    "distance_km": distance_km,
                     "effective_price_per_qtl": effective_price,
                     "expected_selling_revenue": gross_rev,
                     "transport_cost": transport_cost,

@@ -37,7 +37,7 @@ import WeatherWidget from './nexus/WeatherWidget';
 
 export function SectionCard({ title, subtitle, badge, children }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-sm">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <h2 className="text-base font-bold text-navy-900 sm:text-lg">{title}</h2>
@@ -72,7 +72,7 @@ export function StatusPill({ status }) {
 }
 
 // 1. OVERVIEW DASHBOARD (AGRI NEXUS)
-export function OverviewPage({ commodity, market, metadata, crops = [], onNavigate }) {
+export function OverviewPage({ commodity, market, metadata, crops = [], markets = [], onMarketChange, onNavigate }) {
   const [forecast, setForecast] = useState(null);
   const [supplyDemand, setSupplyDemand] = useState(null);
   const [alerts, setAlerts] = useState(null);
@@ -171,25 +171,87 @@ export function OverviewPage({ commodity, market, metadata, crops = [], onNaviga
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <SmartRecommendation
-          commodity={commodity}
-          market={market}
-          decision={decision}
-          onViewDetailed={() => onNavigate('smart-sell')}
-        />
-        <AlertPanel
-          commodity={commodity}
-          alertsData={alerts}
-          supplyDemand={supplyDemand}
-          onNavigateAlerts={() => onNavigate('saturation')}
-        />
-      </div>
+      <SmartRecommendation
+        commodity={commodity}
+        market={market}
+        markets={metadata?.markets?.length ? metadata.markets : markets}
+        onMarketChange={onMarketChange}
+        decision={decision}
+        onViewDetailed={() => onNavigate('smart-sell')}
+      />
+    </div>
+  );
+}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <AIProcessingPanel isRunning={loading} mlMetrics={mlMetrics} />
-        <WeatherWidget market={market} commodity={commodity} />
+export function BuyersPage({ commodity, market }) {
+  const storageKey = 'agri-nexus-buyers-v1';
+  const [buyers, setBuyers] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [type, setType] = useState('Trader');
+
+  useEffect(() => {
+    localStorage.setItem(storageKey, JSON.stringify(buyers));
+  }, [buyers]);
+
+  const addBuyer = (event) => {
+    event.preventDefault();
+    if (!name.trim() || !phone.trim()) return;
+    setBuyers((current) => [{
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      name: name.trim(), phone: phone.trim(), type, commodity, market,
+    }, ...current]);
+    setName('');
+    setPhone('');
+  };
+  const matching = buyers.filter((buyer) =>
+    buyer.commodity?.toLowerCase() === commodity.toLowerCase()
+    && buyer.market?.toLowerCase() === market.toLowerCase()
+  );
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-5">
+      <div>
+        <p className="text-sm font-semibold text-emerald-700">{commodity} · {market}</p>
+        <h1 className="mt-1 text-3xl font-extrabold text-[#21392c]">Buyer directory</h1>
+        <p className="mt-1 text-sm text-slate-600">Save and find buyers for your crop in your selected district.</p>
       </div>
+      <form onSubmit={addBuyer} className="grid grid-cols-1 gap-4 rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+        <label className="text-sm font-semibold text-slate-700">Buyer name
+          <input required value={name} onChange={(e) => setName(e.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+        </label>
+        <label className="text-sm font-semibold text-slate-700">Phone / WhatsApp
+          <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+        </label>
+        <label className="text-sm font-semibold text-slate-700">Buyer type
+          <select value={type} onChange={(e) => setType(e.target.value)} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600">
+            <option>Trader</option><option>Wholesaler</option><option>Processor / mill</option><option>FPO / cooperative</option>
+          </select>
+        </label>
+        <button type="submit" className="self-end rounded-xl bg-[#21875b] px-4 py-2.5 font-bold text-white transition hover:bg-[#176d49]">Save buyer</button>
+      </form>
+      <section className="rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm">
+        <h2 className="mb-4 text-lg font-bold text-[#21392c]">Buyers for {commodity} in {market} <span className="text-sm font-semibold text-slate-500">({matching.length})</span></h2>
+        {matching.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-[#cbd9c4] bg-[#f7faf4] p-5 text-sm text-slate-600">No buyers saved for this crop and district yet. Add a buyer above; contacts stay in this browser.</p>
+        ) : (
+          <div className="grid gap-3 md:grid-cols-2">
+            {matching.map((buyer) => (
+              <article key={buyer.id} className="flex items-center justify-between gap-3 rounded-xl border border-[#e1eadb] bg-[#f8fbf5] p-4">
+                <div><h3 className="font-bold text-[#25392d]">{buyer.name}</h3><p className="mt-1 text-sm text-slate-600">{buyer.type} · {buyer.commodity} · {buyer.market}</p><a className="mt-2 inline-block font-semibold text-emerald-800 underline" href={`tel:${buyer.phone}`}>{buyer.phone}</a></div>
+                <button type="button" onClick={() => setBuyers((current) => current.filter((item) => item.id !== buyer.id))} className="rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50">Remove</button>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }
@@ -342,7 +404,7 @@ function MarketPieTooltip({ active, payload, totalValue, metricLabel }) {
   const fmt = (n, suffix = '') => (n === null || n === undefined || Number.isNaN(Number(n)) ? 'N/A' : `${n}${suffix}`);
 
   return (
-    <div className="min-w-[240px] rounded-xl border border-slate-200 bg-white p-3.5 text-xs shadow-xl">
+    <div className="min-w-[240px] rounded-xl border border-slate-200 bg-white p-3.5 text-xs text-slate-900 shadow-xl">
       <div className="mb-2 flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
         <div>
           <div className="text-sm font-bold text-navy-900">{m.market}</div>
