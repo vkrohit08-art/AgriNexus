@@ -42,6 +42,22 @@ def run_smoke_tests() -> None:
     assert quality.status_code == 200, quality.text
     assert "sources" in quality.json()
 
+    sms_status = client.get("/api/buyer-sms/status")
+    assert sms_status.status_code == 200, sms_status.text
+    assert "configured" in sms_status.json()
+
+    sellers_report = client.get("/api/reports/sellers")
+    assert sellers_report.status_code == 200, sellers_report.text
+    assert "records" in sellers_report.json()
+
+    buyers_report = client.get("/api/reports/buyers")
+    assert buyers_report.status_code == 200, buyers_report.text
+    assert "records" in buyers_report.json()
+
+    weather_agreements = client.get("/api/weather/agreements")
+    assert weather_agreements.status_code == 200, weather_agreements.text
+    assert "agreements" in weather_agreements.json()
+
 
 if __name__ == "__main__":
     run_smoke_tests()
