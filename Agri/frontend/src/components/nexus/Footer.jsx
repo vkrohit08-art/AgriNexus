@@ -17,7 +17,11 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
 
-        <button onClick={() => onNavigate('buyers')} className="font-semibold text-[#347650] hover:text-[#1d623e]">Buyer contacts</button>
+        <div className="flex flex-wrap items-center gap-4">
+          <button onClick={() => onNavigate('weather')} className="font-semibold text-[#347650] hover:text-[#1d623e]">Weather &amp; Crop Protection</button>
+          <button onClick={() => onNavigate('reports')} className="font-semibold text-[#347650] hover:text-[#1d623e]">Seller &amp; Buyer Reports</button>
+          <button onClick={() => onNavigate('buyers')} className="font-semibold text-[#347650] hover:text-[#1d623e]">Buyer contacts</button>
+        </div>
       </div>
     </footer>
   );
