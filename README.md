@@ -25,8 +25,14 @@ npm install
 npm run dev
 ```
 
-### Run Smoke Tests
+### Run Smoke & Integration Tests
 ```powershell
 cd Agri/backend
 python test_api.py
+python test_reports_and_weather.py
 ```
+
+### Key New Endpoints
+- `GET /api/reports/sellers/download` & `GET /api/reports/buyers/download`
+- `GET /api/buyer-sms/status` & `GET /api/buyer-sms/logs`
+- `GET /api/weather/dashboard`, `POST /api/weather/agreements`, `POST /api/weather/damage-reports`
