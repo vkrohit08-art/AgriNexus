@@ -729,6 +729,24 @@ def buyer_sms_status() -> Dict[str, Any]:
     return get_sms_gateway_status()
 
 
+@app.get("/api/buyer-sms/logs")
+def list_buyer_sms_logs(limit: int = Query(50, ge=1, le=200)) -> Dict[str, Any]:
+    """Return recent SMS delivery attempt logs with masked phone numbers."""
+    with _buyer_db() as conn:
+        rows = conn.execute(
+            "SELECT id, order_id, recipient_phone, provider, event_type, status, detail, created_at "
+            "FROM sms_logs ORDER BY id DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+    logs = []
+    for row in rows:
+        item = dict(row)
+        phone = str(item.get("recipient_phone") or "")
+        item["recipient_phone"] = f"******{phone[-4:]}" if len(phone) >= 4 else "****"
+        logs.append(item)
+    return {"logs": logs}
+
+
 @app.post("/api/buyer-orders")
 def create_buyer_order(req: BuyerOrderRequest) -> Dict[str, Any]:
     if req.request_type not in {"crop_purchase", "real_estate_enquiry"}:
