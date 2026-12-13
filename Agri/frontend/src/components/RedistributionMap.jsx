@@ -125,14 +125,24 @@ export default function RedistributionMap({
     if (boundsPoints.length >= 2) {
       map.fitBounds(L.latLngBounds(boundsPoints), { padding: [45, 45], maxZoom: 11 });
     }
+    map.invalidateSize();
   }, [marketNodes, opportunities, routesByKey, selectedIndex, selectedSrc, selectedDst, selectedOp, onSelectOpportunity]);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => {
+      mapRef.current?.invalidateSize();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="space-y-2">
-      <div
-        ref={containerRef}
-        className="h-96 w-full rounded-xl border border-slate-200 shadow-sm z-0"
-      />
+      <div className="map-section border border-[#d9e6d1] shadow-sm">
+        <div ref={containerRef} className="h-full w-full" />
+      </div>
       <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-600">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full bg-emerald-600 inline-block" /> Surplus / Source Market

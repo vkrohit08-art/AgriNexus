@@ -113,6 +113,38 @@ function CropIconLabel(props) {
   );
 }
 
+function PriceTooltip({ active, payload, label }) {
+  if (!active || !payload?.length) return null;
+
+  return (
+    <div
+      style={{
+        backgroundColor: '#061224',
+        border: '1px solid rgba(52,211,153,0.6)',
+        borderRadius: 10,
+        color: '#f8fafc',
+        padding: '10px 12px',
+        boxShadow: '0 8px 24px rgba(0,0,0,0.28)',
+      }}
+    >
+      <div style={{ color: '#ffffff', fontWeight: 700, marginBottom: 6 }}>{label}</div>
+      {payload.filter((item) => item.value != null).map((item) => (
+        <div
+          key={item.dataKey || item.name}
+          style={{ display: 'flex', gap: 12, justifyContent: 'space-between', fontSize: 12 }}
+        >
+          <span style={{ color: '#cbd5e1' }}>
+            {item.dataKey === 'price' ? 'Modal Price' : item.name}
+          </span>
+          <strong style={{ color: '#ffffff' }}>
+            ₹{Number(item.value).toLocaleString('en-IN')} /qtl
+          </strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function MarketPriceChart({ market, availableCrops = [], selectedCrop }) {
   const [viewMode, setViewMode] = useState('bars'); // 'bars' (Image 2+3) | 'lines'
   const [selectedCrops, setSelectedCrops] = useState(['Potato', 'Tomato', 'Onion', 'Rice']);
@@ -290,14 +322,7 @@ export default function MarketPriceChart({ market, availableCrops = [], selected
               <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} />
               <Tooltip
                 cursor={{ fill: 'rgba(52, 211, 153, 0.08)' }}
-                contentStyle={{
-                  backgroundColor: '#061224',
-                  borderColor: 'rgba(52,211,153,0.4)',
-                  borderRadius: '10px',
-                  fontSize: '12px',
-                  color: '#f8fafc',
-                }}
-                formatter={(val) => [`₹${Number(val).toLocaleString()} /qtl`, 'Modal Price']}
+                content={<PriceTooltip />}
               />
               <Bar dataKey="price" shape={<Bar3DShape />} maxBarSize={54}>
                 {barRows.map((entry, idx) => (
@@ -317,13 +342,7 @@ export default function MarketPriceChart({ market, availableCrops = [], selected
               <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#94a3b8' }} />
               <YAxis tick={{ fontSize: 11, fill: '#94a3b8' }} domain={['auto', 'auto']} />
               <Tooltip
-                contentStyle={{
-                  backgroundColor: '#061224',
-                  borderColor: 'rgba(52,211,153,0.4)',
-                  borderRadius: '10px',
-                  fontSize: '12px',
-                  color: '#f8fafc',
-                }}
+                content={<PriceTooltip />}
               />
               {selectedCrops.map((crop, idx) => (
                 <Line

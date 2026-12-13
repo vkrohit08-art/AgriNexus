@@ -4,9 +4,11 @@ import {
   AlertTriangle,
   BarChart3,
   BrainCircuit,
+  CloudRain,
   Compass,
   Cpu,
   Database,
+  FileSpreadsheet,
   Gauge,
   Home,
   LayoutDashboard,
@@ -47,8 +49,10 @@ import NavigationBar from './components/nexus/NavigationBar';
 import Sidebar from './components/nexus/Sidebar';
 import Footer from './components/nexus/Footer';
 import { BuyersPage } from './components/CorePages';
-import AgriAssistantChat from './components/AgriAssistantChat';
+import ReportsPage from './components/ReportsPage';
+import WeatherProtectionPage from './components/WeatherProtectionPage';
 import { LanguageProvider } from './i18n';
+import AIChatbot from './components/AIChatbot';
 
 const NAV_ITEMS = [
   { id: 'overview', label: 'Home', icon: Home },
@@ -56,6 +60,8 @@ const NAV_ITEMS = [
   { id: 'supply-demand', label: 'Compare Markets', icon: Scale },
   { id: 'smart-sell', label: 'Best Place to Sell', icon: Compass },
   { id: 'buyers', label: 'Buyers', icon: Users },
+  { id: 'weather', label: 'Weather & Crop Protection', icon: CloudRain },
+  { id: 'reports', label: 'Reports', icon: FileSpreadsheet },
 ];
 
 export default function App() {
@@ -122,6 +128,10 @@ export default function App() {
         return <DataQualityPage commodity={commodity} />;
       case 'buyers':
         return <BuyersPage commodity={commodity} market={market} crops={crops} onCommodityChange={setCommodity} />;
+      case 'weather':
+        return <WeatherProtectionPage crops={crops} markets={markets} commodity={commodity} market={market} />;
+      case 'reports':
+        return <ReportsPage crops={crops} markets={markets} commodity={commodity} market={market} />;
       default:
         return (
           <OverviewPage
@@ -171,12 +181,12 @@ export default function App() {
           backendStatus={backendStatus}
         />
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{renderPage()}</main>
+        <main className="flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8">{renderPage()}</main>
 
         <Footer onNavigate={setActiveTab} />
       </div>
+      <AIChatbot currentPage={activeTab} commodity={commodity} market={market} />
     </div>
-    <AgriAssistantChat currentPage={activeTab} commodity={commodity} market={market} />
     </LanguageProvider>
   );
 }

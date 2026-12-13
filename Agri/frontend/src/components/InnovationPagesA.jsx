@@ -83,7 +83,7 @@ export function SmartSellingPage({ commodity, market, markets = [], onMarketChan
         <button
           onClick={runDecision}
           disabled={loading}
-          className="rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800 disabled:opacity-50"
+          className="smart-sell-recalculate rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800 disabled:opacity-50"
         >
           {loading ? t('Evaluating...') : t('Recalculate Optimal Action')}
         </button>

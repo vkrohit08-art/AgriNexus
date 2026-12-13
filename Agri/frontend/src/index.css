@@ -19,49 +19,21 @@
 
 body { background: #f0f6e9; }
 
-/* Farm landing page */
-.landing-hero {
-  position: relative; display: grid; grid-template-columns: minmax(280px, .78fr) minmax(420px, 1.22fr); align-items: center;
-  min-height: 390px; overflow: hidden; isolation: isolate; border: 1px solid #d4e5c8; border-radius: 26px;
-  background: radial-gradient(ellipse at 77% 45%, #e2f4d2 0, #d7edc6 36%, transparent 64%), linear-gradient(120deg,#f9fcf4,#edf7e6);
-  box-shadow: 0 14px 36px -28px rgba(40,90,51,.4);
-}
-.landing-hero-copy { z-index: 2; padding: 38px 0 38px 42px; }
-.landing-eyebrow { display: inline-flex; align-items:center; gap:7px; padding:7px 11px; border:1px solid #cde1c1; border-radius:999px; background:#ffffffb8; color:#31774f; font-size:11px; font-weight:800; letter-spacing:.07em; }
-.landing-hero-copy h1 { margin:17px 0 10px; color:#24392c; font-size:clamp(36px,4vw,58px); font-weight:900; line-height:.99; letter-spacing:-.055em; }
-.landing-hero-copy h1 span { color:#26865b; }
-.landing-hero-copy p { max-width:360px; color:#5b6e60; font-size:14px; line-height:1.7; }
-.landing-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:22px; }
-.landing-primary,.landing-secondary { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:43px; padding:0 16px; border-radius:13px; font-size:12px; font-weight:800; transition:transform .2s,box-shadow .2s,background .2s; }
-.landing-primary { border:1px solid #21875b; background:#21875b; color:#fff!important; box-shadow:0 8px 18px -12px #176d49; }
-.landing-primary:hover { transform:translateY(-2px); background:#176d49; box-shadow:0 12px 24px -12px #176d49; }
-.landing-secondary { border:1px solid #d2e2c9; background:#ffffffb8; color:#397450; }
-.landing-secondary:hover { transform:translateY(-2px); background:#fff; }
-.landing-live-note { display:flex; align-items:center; gap:8px; margin-top:22px; color:#718074; font-size:11px; font-weight:600; }
-.live-dot { width:8px; height:8px; border-radius:50%; background:#32aa6b; box-shadow:0 0 0 4px #32aa6b20; }
-.garden-scene { position:relative; align-self:stretch; min-height:390px; overflow:hidden; perspective:1000px; border-radius:0 25px 25px 0; background:linear-gradient(135deg,#eff7e8a8,#ffffff3d),url('/crops-popup-bg.png') center/cover; }
-.garden-orbit { position:absolute; border:1px solid #bfdcb4; border-radius:50%; transform:rotateX(64deg) rotateZ(-18deg); animation:orbit-breathe 6s ease-in-out infinite alternate; }
-.garden-orbit-one { width:370px; height:190px; left:-7%; top:18%; }.garden-orbit-two { width:285px; height:145px; left:5%; top:30%; animation-delay:-3s; }
-.crop-picker-card { position:absolute; z-index:4; right:14px; bottom:14px; width:min(340px,55%); max-height:58%; overflow:auto; padding:11px; border:1px solid #dce9d5; border-radius:16px; background:#fffffff0; box-shadow:0 16px 36px -22px #47654b66; backdrop-filter:blur(12px); }
-.crop-picker-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; color:#294533; }.crop-picker-heading>span { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:900; }.crop-picker-heading>span svg { color:#27875a; }.crop-picker-heading small { color:#718074; font-size:9px; }
-.crop-picker-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
-.crop-picker-item { display:flex; min-width:0; align-items:center; gap:6px; padding:7px; border:1px solid #e1ebdc; border-radius:10px; background:#fbfdf9; color:#375340; font-size:10px; font-weight:750; text-align:left; transition:transform .18s,border-color .18s,background .18s; cursor:pointer; }
-.crop-picker-item:hover { transform:translateY(-2px); border-color:#84c299; background:#eff8ea; }.crop-picker-item>svg { flex-shrink:0; margin-left:auto; color:#39815a; }
-.crop-leaf-icon { display:grid; width:24px; height:24px; flex-shrink:0; place-items:center; border-radius:7px; background:#e5f3df; color:#28885b; }.crop-picker-item { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.garden-popup-backdrop { position:fixed; z-index:80; inset:0; display:grid; place-items:center; padding:18px; background:#14251b66; backdrop-filter:blur(5px); animation:popup-fade .18s ease-out; }
-.garden-popup { position:relative; width:min(100%,390px); padding:26px; border:1px solid #d8e8cf; border-radius:22px; background:#fffefb; color:#26382d; box-shadow:0 24px 70px #10291845; animation:popup-rise .22s ease-out; }
-.garden-popup-close { position:absolute; top:14px; right:14px; display:grid; width:34px; height:34px; place-items:center; border-radius:10px; background:#f0f6e9; color:#47634e; }
-.garden-popup-icon { display:grid; width:42px; height:42px; place-items:center; border-radius:14px; background:#e2f3d9; color:#21875b; }.garden-popup h2 { margin:14px 0 6px; font-size:20px; font-weight:850; }.garden-popup p { color:#657468; font-size:13px; line-height:1.65; }
-.garden-popup-tip { margin-top:15px; padding:12px; border:1px solid #dcebd4; border-radius:12px; background:#f4f9ef; color:#39734d; font-size:12px; line-height:1.5; }.popup-action { width:100%; margin-top:18px; }
-@keyframes orbit-breathe { from { opacity:.35; transform:rotateX(64deg) rotateZ(-18deg) scale(.97); } to { opacity:.8; transform:rotateX(64deg) rotateZ(-18deg) scale(1.04); } }
-@keyframes float-card { 0%,100% { transform:translateY(0) rotateY(-3deg); } 50% { transform:translateY(-7px) rotateY(2deg); } }
-@keyframes popup-fade { from { opacity:0; } to { opacity:1; } }
-@keyframes popup-rise { from { opacity:0; transform:translateY(10px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
-@media (max-width: 900px) { .landing-hero { grid-template-columns:1fr; }.landing-hero-copy { padding:30px 30px 0; }.landing-hero-copy p { max-width:560px; }.garden-scene { min-height:350px; border-radius:0 0 25px 25px; }.crop-picker-card { right:18px; bottom:16px; max-height:65%; } }
-@media (max-width: 540px) { .landing-hero { min-height:0; border-radius:20px; }.landing-hero-copy { padding:24px 20px 0; }.landing-hero-copy h1 { font-size:39px; }.landing-hero-copy p { font-size:13px; }.landing-actions { gap:8px; }.landing-primary,.landing-secondary { min-height:41px; padding:0 12px; font-size:11px; }.garden-scene { min-height:380px; border-radius:0 0 19px 19px; }.garden-orbit-one { top:8%; left:-9%; width:300px; height:160px; }.garden-orbit-two { top:16%; left:0; width:235px; height:120px; }.farm-bubble-one { top:7%; right:7%; }.crop-picker-card { right:12px; bottom:12px; width:min(300px,78%); max-height:50%; padding:9px; }.crop-picker-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }.crop-picker-item { padding:6px; font-size:9px; }.crop-leaf-icon { width:21px; height:21px; } }
-@media (prefers-reduced-motion: reduce) { .garden-orbit,.farm-bubble,.garden-popup-backdrop,.garden-popup { animation:none!important; }.landing-primary,.landing-secondary,.crop-picker-item { transition:none; } }
+/* AGRI NEXUS cinematic farm landing page */
+.landing-hero{position:relative;display:grid;grid-template-columns:minmax(290px,.7fr) minmax(500px,1.3fr);min-height:520px;overflow:hidden;isolation:isolate;border:1px solid #183d2a;border-radius:26px;background:#07120d;box-shadow:0 24px 60px -36px #0b1f15a8}
+.landing-hero-copy{position:relative;z-index:3;align-self:center;padding:42px 10px 42px 42px;color:#f3f7f2}.landing-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid #19c87870;border-radius:999px;background:#0b1f15bf;color:#a5ff78;font-size:11px;font-weight:800;letter-spacing:.07em}.landing-hero-copy h1{margin:17px 0 10px;color:#f3f7f2;font-size:clamp(36px,4vw,58px);font-weight:900;line-height:.99;letter-spacing:-.055em}.landing-hero-copy h1 span{color:#19c878}.landing-hero-copy p{max-width:360px;color:#d0ddd3;font-size:14px;line-height:1.7}.landing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}.landing-primary,.landing-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 16px;border-radius:13px;font-size:12px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}.landing-primary{border:1px solid #19c878;background:#19c878;color:#07120d!important;box-shadow:0 8px 22px -12px #19c878}.landing-primary:hover{transform:translateY(-2px);background:#a5ff78;box-shadow:0 12px 24px -12px #19c878}.landing-secondary{border:1px solid #a5ff7860;background:#0b1f15b8;color:#f3f7f2}.landing-secondary:hover{transform:translateY(-2px);background:#123d27}.landing-live-note{display:flex;align-items:center;gap:8px;margin-top:22px;color:#d0ddd3;font-size:11px;font-weight:600}.live-dot{width:8px;height:8px;border-radius:50%;background:#19c878;box-shadow:0 0 0 4px #19c87830}
+.farm-network-scene{--farm-scroll:0;position:relative;align-self:stretch;min-height:520px;overflow:hidden;perspective:1100px;background:#0b1f15}.farm-scene-image{position:absolute;inset:-3%;background-image:url('/hero-agri.jpg');background-position:center;background-size:cover;transform:scale(1.08) translate3d(0,calc(var(--farm-scroll)*-12px),0);animation:farm-camera-drift 22s ease-in-out infinite alternate;will-change:transform}.farm-scene-shade{position:absolute;inset:0;background:linear-gradient(90deg,#07120d 0%,#07120d60 18%,#07120d12 50%,#07120d65 100%),linear-gradient(0deg,#07120df0 0%,#07120d65 22%,transparent 67%),linear-gradient(180deg,#07120d35,transparent 45%)}.farm-horizon-glow{position:absolute;inset:8% 5% 30%;background:radial-gradient(ellipse at 45% 28%,#a5ff7820,transparent 60%);pointer-events:none}.farm-data-network{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.farm-data-network path{fill:none;stroke:#a5ff78a3;stroke-width:1.4;stroke-dasharray:5 9;filter:drop-shadow(0 0 4px #19c878)}.network-particle{fill:#d5ffae;filter:drop-shadow(0 0 6px #19c878)}
+.farm-network-marker{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid #a5ff7870;border-radius:999px;background:#07120dd9;color:#f3f7f2;font-size:10px;font-weight:800;box-shadow:0 0 22px #19c87835;backdrop-filter:blur(12px);transition:transform .2s,border-color .2s}.farm-network-marker:hover{transform:translateY(-3px);border-color:#a5ff78;color:#a5ff78}.marker-farm{left:14%;top:67%}.marker-storage{left:49%;top:43%}.marker-market{right:6%;top:29%}
+.farm-insight-cards{position:absolute;z-index:4;right:18px;bottom:18px;left:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:900px}.farm-insight-card{min-width:0;padding:12px;border:1px solid #19c87866;border-radius:15px;background:linear-gradient(145deg,#071a13e8,#0b1f15d9);color:#f3f7f2;box-shadow:0 12px 32px #03100b66, inset 0 1px #ffffff12;backdrop-filter:blur(16px);animation:float-card 7s ease-in-out infinite}.farm-insight-card:nth-child(2){animation-delay:-2.3s}.farm-insight-card:nth-child(3){animation-delay:-4.6s}.farm-card-title{display:flex;align-items:center;gap:7px;margin-bottom:9px;color:#c5e8d1;font-size:10px;font-weight:800;line-height:1.25}.farm-card-icon{display:grid;width:26px;height:26px;flex:0 0 auto;place-items:center;border:1px solid #19c87855;border-radius:8px;background:#19c87820;color:#a5ff78}.farm-insight-card>strong{display:block;overflow:hidden;color:#fff;font-size:clamp(13px,1.3vw,19px);font-weight:850;text-overflow:ellipsis;white-space:nowrap}.farm-card-meta,.farm-card-trend{display:flex;justify-content:space-between;gap:5px;margin-top:7px;color:#aabbb0;font-size:9px;line-height:1.4}.farm-card-meta{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.farm-card-trend b{color:#a5ff78;font-weight:800;white-space:nowrap}.farm-scene-caption{position:absolute;z-index:2;top:16px;right:16px;display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #ffffff30;border-radius:999px;background:#07120dbb;color:#f3f7f2;font-size:10px;font-weight:700;backdrop-filter:blur(10px)}
+.garden-popup-backdrop{position:fixed;z-index:80;inset:0;display:grid;place-items:center;padding:18px;background:#07120dbb;backdrop-filter:blur(6px);animation:popup-fade .18s ease-out}.garden-popup{position:relative;width:min(100%,390px);padding:26px;border:1px solid #19c8787a;border-radius:22px;background:#0b1f15;color:#f3f7f2;box-shadow:0 24px 70px #0009;animation:popup-rise .22s ease-out}.garden-popup-close{position:absolute;top:14px;right:14px;display:grid;width:34px;height:34px;place-items:center;border-radius:10px;background:#ffffff12;color:#d9eee0}.garden-popup-icon{display:grid;width:42px;height:42px;place-items:center;border-radius:14px;background:#19c87824;color:#a5ff78}.garden-popup h2{margin:14px 0 6px;font-size:20px;font-weight:850}.garden-popup p{color:#d0ddd3;font-size:13px;line-height:1.65}.popup-action{width:100%;margin-top:18px}
+@keyframes farm-camera-drift{0%{transform:scale(1.08) translate3d(-.7%,calc(var(--farm-scroll)*-12px),0)}100%{transform:scale(1.13) translate3d(.7%,calc(var(--farm-scroll)*-12px),0)}}@keyframes float-card{0%,100%{transform:translateY(0) rotateY(-1deg)}50%{transform:translateY(-5px) rotateY(1deg)}}@keyframes popup-fade{from{opacity:0}to{opacity:1}}@keyframes popup-rise{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:1050px){.landing-hero{grid-template-columns:minmax(260px,.65fr) minmax(420px,1.35fr)}.landing-hero-copy{padding-left:28px}.farm-insight-cards{right:12px;left:12px;gap:7px}.farm-insight-card{padding:10px}}
+@media(max-width:850px){.landing-hero{grid-template-columns:1fr}.landing-hero-copy{padding:30px 30px 10px}.landing-hero-copy p{max-width:560px}.farm-network-scene{min-height:430px;border-radius:0 0 25px 25px}.farm-scene-shade{background:linear-gradient(180deg,#07120d20 0%,#07120d15 35%,#07120df2 100%)}}
+@media(max-width:540px){.landing-hero{min-height:0;border-radius:20px}.landing-hero-copy{padding:24px 20px 12px}.landing-hero-copy h1{font-size:39px}.landing-hero-copy p{font-size:13px}.landing-actions{gap:8px}.landing-primary,.landing-secondary{min-height:41px;padding:0 12px;font-size:11px}.farm-network-scene{min-height:500px}.farm-scene-image{background-position:54% center}.farm-insight-cards{right:10px;bottom:10px;left:10px;grid-template-columns:1fr;gap:6px}.farm-insight-card{padding:8px 10px;animation:none}.farm-card-title{display:inline-flex;width:44%;margin:0 4% 0 0;vertical-align:middle}.farm-insight-card>strong{display:inline-block;max-width:50%;font-size:13px;vertical-align:middle}.farm-card-meta,.farm-card-trend{display:inline-flex;width:48%;margin-top:5px;font-size:9px}.farm-card-meta{margin-right:4%}.farm-scene-caption{top:10px;right:10px;font-size:9px}.marker-farm{left:4%;top:35%}.marker-storage{left:42%;top:45%}.marker-market{right:3%;top:26%}}
+@media(prefers-reduced-motion:reduce){.farm-scene-image,.farm-insight-card,.garden-popup-backdrop,.garden-popup{animation:none!important}.landing-primary,.landing-secondary,.farm-network-marker{transition:none}}
 
 .farmer-light-ui .text-white { color: #26382d !important; }
+.farmer-light-ui .smart-sell-recalculate { color: #ffffff !important; }
 .farmer-light-ui .forecast-horizon-active { color: #fff !important; }
 .farmer-light-ui .text-slate-100,
 .farmer-light-ui .text-slate-200,
@@ -84,10 +56,57 @@ body { background: #f0f6e9; }
 .farmer-light-ui [class*="border-white/"] { border-color: #e0e9da !important; }
 .farmer-light-ui .shadow-2xl { box-shadow: 0 8px 24px -16px rgba(54, 92, 61, 0.32) !important; }
 
-/* Leaflet dark popup polish */
+/* Leaflet map container & stacking containment */
+.map-section {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 16px;
+  isolation: isolate;
+  z-index: 1;
+}
+
+@media (min-width: 640px) {
+  .map-section {
+    height: 440px;
+  }
+}
+
 .leaflet-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
   background: #eef5e8;
   font-family: inherit;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+.map-section .leaflet-pane {
+  z-index: 2;
+}
+
+.map-section .leaflet-tile-pane {
+  z-index: 1;
+}
+
+.map-section .leaflet-overlay-pane {
+  z-index: 3;
+}
+
+.map-section .leaflet-marker-pane {
+  z-index: 4;
+}
+
+.map-section .leaflet-popup-pane {
+  z-index: 5;
+}
+
+.map-section .leaflet-top,
+.map-section .leaflet-bottom {
+  z-index: 6;
 }
 
 /* Custom scrollbar */

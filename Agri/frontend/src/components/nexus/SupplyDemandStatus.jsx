@@ -1,6 +1,8 @@
 import React from 'react';
+import { useTranslation } from '../../i18n';
 
 export default function SupplyDemandStatus({ supplyDemand, activeFilter, onFilterChange }) {
+  const { t } = useTranslation();
   const markets = supplyDemand?.markets || [];
   const excess = markets.filter((m) => (m.status || '').toUpperCase().includes('SURPLUS'));
   const balanced = markets.filter((m) => (m.status || '').toUpperCase().includes('BALANCED'));
@@ -41,7 +43,7 @@ export default function SupplyDemandStatus({ supplyDemand, activeFilter, onFilte
       {cards.map((c) => {
         const isSelected = activeFilter === c.key;
         const totalGap = c.items.reduce((acc, m) => acc + (m.supply_gap_tonnes || 0), 0);
-        const names = c.items.map((m) => m.market).join(', ') || 'None';
+        const names = c.items.map((m) => t(m.market)).join(', ') || t('None');
         return (
           <button
             key={c.key}
@@ -54,22 +56,22 @@ export default function SupplyDemandStatus({ supplyDemand, activeFilter, onFilte
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-extrabold tracking-wide text-white">
                 <span className={`h-2.5 w-2.5 rounded-full ${c.dot}`} />
-                {c.title}
+                {t(c.title)}
               </div>
               <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${c.badge}`}>
-                {c.items.length} Markets
+                {c.items.length} {t('Markets')}
               </span>
             </div>
 
             <div className="mt-2.5 text-xs text-slate-300">
-              <span className="text-slate-400">Markets: </span>
+              <span className="text-slate-400">{t('Markets')}: </span>
               <span className="font-medium text-white">{names}</span>
             </div>
 
             <div className="mt-1.5 flex items-center justify-between text-xs">
-              <span className="text-slate-400">Net Supply Gap:</span>
+              <span className="text-slate-400">{t('Net Supply Gap:')}</span>
               <span className="font-bold text-cyan-300">
-                {totalGap > 0 ? `+${totalGap.toFixed(1)}` : totalGap.toFixed(1)} t/day
+                {totalGap > 0 ? `+${totalGap.toFixed(1)}` : totalGap.toFixed(1)} {t('t/day')}
               </span>
             </div>
           </button>

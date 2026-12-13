@@ -7,6 +7,8 @@ import {
   Database,
   FileSpreadsheet,
   Info,
+  MessageCircle,
+  Send,
   TrendingUp,
   Upload,
 } from 'lucide-react';
@@ -123,6 +125,10 @@ export function OverviewPage({ commodity, market, metadata, crops = [], markets 
     <div className="space-y-6">
       <HeroSection
         crops={crops}
+        commodity={commodity}
+        market={market}
+        forecast={forecast}
+        supplyDemand={supplyDemand}
         onExploreDashboard={() => {
           document.getElementById('nexus-stats')?.scrollIntoView({ behavior: 'smooth' });
         }}
@@ -205,7 +211,15 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
   const [opportunities, setOpportunities] = useState([]);
   const [dataNotice, setDataNotice] = useState('');
   const [orders, setOrders] = useState([]);
-  const [form, setForm] = useState({ company_name: '', buyer_phone: '', request_type: 'crop_purchase', quantity_quintals: 10, note: '', sms_consent: false });
+  const [requirements, setRequirements] = useState([]);
+  const [offers, setOffers] = useState([]);
+  const [offerTarget, setOfferTarget] = useState('');
+  const [offerDraft, setOfferDraft] = useState({ farmer_name: '', farmer_phone: '', quantity_available_quintals: '', note: '', sms_consent: false });
+  const [selectedOfferId, setSelectedOfferId] = useState('');
+  const [conversation, setConversation] = useState([]);
+  const [messageDraft, setMessageDraft] = useState('');
+  const [form, setForm] = useState({ company_name: '', buyer_phone: '', request_type: 'crop_purchase', quantity_quintals: 10, expected_price: '', required_by: 'Immediately', note: '', sms_consent: false });
+  const [smsGateway, setSmsGateway] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -218,13 +232,31 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
       setDataNotice(result.data_notice || '');
     }).catch((err) => active && setError(err.message));
     agriApi.buyerOrders(clientId).then((result) => active && setOrders(result.orders || [])).catch(() => {});
-    return () => { active = false; };
+    agriApi.buyerSmsStatus().then((status) => active && setSmsGateway(status)).catch(() => {});
+    const refreshMarketplace = () => {
+      agriApi.buyerRequirements(commodity, clientId).then((result) => active && setRequirements(result.requirements || [])).catch((err) => active && setError(err.message));
+      agriApi.buyerOffers(clientId).then((result) => active && setOffers(result.offers || [])).catch(() => {});
+    };
+    refreshMarketplace();
+    const poll = window.setInterval(refreshMarketplace, 15000);
+    return () => { active = false; window.clearInterval(poll); };
   }, [commodity, clientId]);
 
+  useEffect(() => {
+    if (!selectedOfferId) { setConversation([]); return undefined; }
+    let active = true;
+    const refreshConversation = () => agriApi.buyerMessages(selectedOfferId, clientId)
+      .then((result) => active && setConversation(result.messages || []))
+      .catch((err) => active && setError(err.message));
+    refreshConversation();
+    const poll = window.setInterval(refreshConversation, 4000);
+    return () => { active = false; window.clearInterval(poll); };
+  }, [selectedOfferId, clientId]);
+
   const smsText = (order) => {
-    if (order.sms_status === 'accepted') return 'SMS request accepted by provider';
-    if (order.sms_status === 'failed') return 'SMS failed: check phone/provider settings';
-    return 'SMS not sent: provider is not configured';
+    if (order.sms_status === 'accepted') return 'SMS SENT (Gateway Accepted)';
+    if (order.sms_status === 'failed') return `SMS FAILED${order.sms_detail ? `: ${order.sms_detail}` : ''}`;
+    return 'SMS NOT SENT: Gateway credentials not configured';
   };
 
   const placeRequest = async (event) => {
@@ -237,10 +269,12 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
         commodity,
         market,
         quantity_quintals: form.request_type === 'crop_purchase' ? Number(form.quantity_quintals) : null,
+        expected_price: form.request_type === 'crop_purchase' && form.expected_price !== '' ? Number(form.expected_price) : null,
       });
       setOrders((current) => [result.order, ...current.filter((item) => item.id !== result.order.id)]);
-      setMessage(`Request ${result.order.id} created. ${smsText(result.order)}.`);
-      setForm((current) => ({ ...current, buyer_phone: '', note: '', sms_consent: false }));
+      setMessage(`Request ${result.order.id} saved (${result.order.status}). ${smsText(result.order)}.`);
+      setForm((current) => ({ ...current, buyer_phone: '', expected_price: '', note: '', sms_consent: false }));
+      agriApi.buyerRequirements(commodity, clientId).then((board) => setRequirements(board.requirements || [])).catch(() => {});
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   };
@@ -251,6 +285,38 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
       const result = await agriApi.cancelBuyerOrder(orderId, clientId);
       setOrders((current) => current.map((item) => item.id === orderId ? result.order : item));
       setMessage(`Request ${orderId} cancelled. ${smsText(result.order)}.`);
+      agriApi.buyerRequirements(commodity, clientId).then((board) => setRequirements(board.requirements || [])).catch(() => {});
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  };
+
+  const sendCropOffer = async (event, requirement) => {
+    event.preventDefault(); setBusy(true); setError(''); setMessage('');
+    try {
+      const result = await agriApi.createBuyerOffer(requirement.id, {
+        ...offerDraft,
+        client_id: clientId,
+        quantity_available_quintals: Number(offerDraft.quantity_available_quintals),
+      });
+      setMessage(result.sms_status === 'accepted'
+        ? `Your ${requirement.commodity} offer was submitted. SMS sent to buyer.`
+        : `Your offer was posted. SMS status: ${result.sms_status.replace(/_/g, ' ')}.`);
+      setOfferTarget('');
+      setOfferDraft({ farmer_name: '', farmer_phone: '', quantity_available_quintals: '', note: '', sms_consent: false });
+      const latest = await agriApi.buyerOffers(clientId); setOffers(latest.offers || []);
+      const board = await agriApi.buyerRequirements(commodity, clientId); setRequirements(board.requirements || []);
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  };
+
+  const sendConversationMessage = async (event) => {
+    event.preventDefault();
+    if (!selectedOfferId || !messageDraft.trim()) return;
+    setBusy(true); setError('');
+    try {
+      await agriApi.sendBuyerMessage(selectedOfferId, { client_id: clientId, text: messageDraft.trim() });
+      setMessageDraft('');
+      const latest = await agriApi.buyerMessages(selectedOfferId, clientId); setConversation(latest.messages || []);
     } catch (err) { setError(err.message); }
     finally { setBusy(false); }
   };
@@ -260,7 +326,7 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
       <div>
         <p className="text-sm font-semibold text-emerald-700">{commodity} · {market}</p>
         <h1 className="mt-1 text-3xl font-extrabold text-[#21392c]">Buyer &amp; company directory</h1>
-        <p className="mt-1 text-sm text-slate-600">Compare crop-market opportunities, browse public real-estate company contacts, and send a request by SMS.</p>
+        <p className="mt-1 text-sm text-slate-600">Compare crop-market opportunities, browse public real-estate company contacts, and send a request with transactional SMS notification.</p>
       </div>
 
       {(error || message) && <div role="status" className={`rounded-xl border p-3 text-sm ${error ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-emerald-200 bg-emerald-50 text-emerald-900'}`}>{error || message}</div>}
@@ -303,7 +369,17 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
       </section>
 
       <form onSubmit={placeRequest} className="space-y-4 rounded-2xl border border-[#d9e6d1] bg-white p-5 shadow-sm">
-        <div><h2 className="text-lg font-extrabold text-[#21392c]">Send a buyer request</h2><p className="mt-1 text-xs text-slate-600">The SMS goes to the number you enter only after you confirm the recipient agreed to receive it.</p></div>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-extrabold text-[#21392c]">Send a buyer request</h2>
+            <p className="mt-1 text-xs text-slate-600">Saves the request to the database and sends a transactional SMS to the recipient&apos;s +91 mobile number after consent.</p>
+          </div>
+          {smsGateway && (
+            <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${smsGateway.configured ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`}>
+              {smsGateway.configured ? `SMS Gateway: ${smsGateway.provider} Ready` : 'SMS Gateway: Credentials Needed'}
+            </span>
+          )}
+        </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <label className="text-sm font-semibold text-slate-700">Company / buyer name
             <input list="buyer-company-options" required minLength={2} maxLength={120} value={form.company_name} onChange={(e) => setForm({ ...form, company_name: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
@@ -325,8 +401,17 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
             </label>
           )}
         </div>
-        {form.request_type === 'crop_purchase' && <label className="block max-w-2xl text-sm font-semibold text-slate-700">Additional note (optional)<input maxLength={240} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" /></label>}
-        <label className="flex items-start gap-2 text-xs leading-relaxed text-slate-600"><input type="checkbox" required checked={form.sms_consent} onChange={(e) => setForm({ ...form, sms_consent: e.target.checked })} className="mt-0.5 accent-emerald-700" />I have permission to send an order/enquiry SMS to this number. If I cancel, the app will send a cancellation SMS too.</label>
+        {form.request_type === 'crop_purchase' && (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className="text-sm font-semibold text-slate-700">Expected price (₹/quintal, optional)
+              <input type="number" min="0" step="0.01" placeholder="e.g. 2400" value={form.expected_price} onChange={(e) => setForm({ ...form, expected_price: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+            </label>
+            <label className="text-sm font-semibold text-slate-700">Additional note (optional)
+              <input maxLength={240} value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} className="mt-1.5 w-full rounded-xl border border-[#d5e2ce] bg-[#fbfdf9] px-3 py-2.5 text-slate-900 outline-none focus:border-emerald-600" />
+            </label>
+          </div>
+        )}
+        <label className="flex items-start gap-2 text-xs leading-relaxed text-slate-600"><input type="checkbox" required checked={form.sms_consent} onChange={(e) => setForm({ ...form, sms_consent: e.target.checked })} className="mt-0.5 accent-emerald-700" />I have permission to send a transactional order/enquiry SMS to this number. If I cancel, a cancellation SMS will also be sent.</label>
         <button disabled={busy} type="submit" className="rounded-xl bg-[#21875b] px-5 py-2.5 font-bold text-white transition hover:bg-[#176d49] disabled:opacity-60">{busy ? 'Sending request…' : 'Send request & SMS'}</button>
       </form>
 
@@ -334,8 +419,8 @@ export function BuyersPage({ commodity, market, crops = [], onCommodityChange = 
         <h2 className="mb-4 text-lg font-bold text-[#21392c]">My requests <span className="text-sm font-semibold text-slate-500">({orders.length})</span></h2>
         {!orders.length ? <p className="rounded-xl border border-dashed border-[#cbd9c4] bg-[#f7faf4] p-5 text-sm text-slate-600">No buyer requests sent yet.</p> : <div className="grid gap-3 md:grid-cols-2">{orders.map((order) => (
           <article key={order.id} className="rounded-xl border border-[#e1eadb] bg-[#f8fbf5] p-4">
-            <div className="flex items-start justify-between gap-3"><div><h3 className="font-bold text-[#25392d]">{order.company_name}</h3><p className="mt-1 text-xs text-slate-600">{order.request_type === 'crop_purchase' ? `${order.commodity} · ${order.quantity_quintals} qtl · ${order.market}` : 'Real-estate / land enquiry'}</p><p className="mt-2 text-xs text-slate-500">Ref: {order.id} · {order.status}</p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${order.sms_status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : order.sms_status === 'failed' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}`}>{smsText(order)}</span></div>
-            {order.status !== 'CANCELLED' && <button disabled={busy} type="button" onClick={() => cancelRequest(order.id)} className="mt-3 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60">Cancel request &amp; notify buyer</button>}
+            <div className="flex items-start justify-between gap-3"><div><h3 className="font-bold text-[#25392d]">{order.company_name}</h3><p className="mt-1 text-xs text-slate-600">{order.request_type === 'crop_purchase' ? `${order.commodity} · ${order.quantity_quintals} qtl · ${order.market}` : 'Real-estate / land enquiry'}</p><p className="mt-2 text-xs text-slate-500">Ref: {order.id} · Request: <strong>{order.status}</strong></p></div><span className={`rounded-full px-2.5 py-1 text-[10px] font-bold ${order.sms_status === 'accepted' ? 'bg-emerald-100 text-emerald-800' : order.sms_status === 'failed' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}`}>{smsText(order)}</span></div>
+            {order.status !== 'CANCELLED' && <button disabled={busy} type="button" onClick={() => cancelRequest(order.id)} className="mt-3 rounded-lg border border-rose-200 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60">Cancel request &amp; send SMS</button>}
           </article>
         ))}</div>}
       </section>

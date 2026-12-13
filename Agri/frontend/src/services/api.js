@@ -1,5 +1,5 @@
 const rawBaseUrl = import.meta.env.DEV
-  ? 'http://localhost:8002'
+  ? 'http://127.0.0.1:8002'
   : (import.meta.env.VITE_API_BASE_URL || '');
 const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
 
@@ -34,7 +34,84 @@ export const agriApi = {
     request(`/api/buyer-opportunities?commodity=${encodeURIComponent(commodity)}`),
   buyerOrders: (clientId) =>
     request(`/api/buyer-orders?client_id=${encodeURIComponent(clientId)}`),
+  buyerRequirements: (commodity, clientId) =>
+    request(`/api/buyer-requirements?commodity=${encodeURIComponent(commodity || '')}&client_id=${encodeURIComponent(clientId || '')}`),
+  createBuyerOffer: (requirementId, payload) =>
+    request(`/api/buyer-requirements/${encodeURIComponent(requirementId)}/offers`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+    }),
+  buyerOffers: (clientId) =>
+    request(`/api/buyer-offers?client_id=${encodeURIComponent(clientId)}`),
+  buyerMessages: (offerId, clientId) =>
+    request(`/api/buyer-offers/${encodeURIComponent(offerId)}/messages?client_id=${encodeURIComponent(clientId)}`),
+  sendBuyerMessage: (offerId, payload) =>
+    request(`/api/buyer-offers/${encodeURIComponent(offerId)}/messages`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+    }),
   buyerSmsStatus: () => request('/api/buyer-sms/status'),
+  sellerReports: () => request('/api/reports/sellers'),
+  buyerReports: () => request('/api/reports/buyers'),
+  createSellerListing: (payload) =>
+    request('/api/seller-listings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  downloadReportPdf: async (reportType, fallbackFilename) => {
+    let res;
+    try {
+      res = await fetch(`${API_BASE_URL}/api/reports/${encodeURIComponent(reportType)}/download`);
+    } catch {
+      throw new Error(`Cannot connect to the Agri Nexus API at ${API_BASE_URL || 'this site'}.`);
+    }
+    if (!res.ok) {
+      let detail = `Failed to download ${reportType} report (${res.status})`;
+      try {
+        const errBody = await res.json();
+        detail = errBody.detail || detail;
+      } catch {
+        // ignore non-json error
+      }
+      throw new Error(detail);
+    }
+    const disposition = res.headers.get('content-disposition') || '';
+    const match = disposition.match(/filename="?([^";]+)"?/i);
+    const filename = match?.[1] || fallbackFilename;
+    const blob = await res.blob();
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+    return filename;
+  },
+  weatherDashboard: (location, commodity, lat, lng) => {
+    const params = new URLSearchParams({ location: location || 'Hubballi', commodity: commodity || 'Onion' });
+    if (lat !== '' && lat !== null && lat !== undefined) params.set('lat', String(lat));
+    if (lng !== '' && lng !== null && lng !== undefined) params.set('lng', String(lng));
+    return request(`/api/weather/dashboard?${params.toString()}`);
+  },
+  weatherAgreements: () => request('/api/weather/agreements'),
+  createWeatherAgreement: (payload) =>
+    request('/api/weather/agreements', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
+  resolveWeatherAgreement: (agreementId) =>
+    request(`/api/weather/agreements/${encodeURIComponent(agreementId)}/resolve`, { method: 'POST' }),
+  checkWeatherAgreements: () =>
+    request('/api/weather/check-agreements', { method: 'POST' }),
+  weatherNotifications: (role) =>
+    request(`/api/weather/notifications${role ? `?role=${encodeURIComponent(role)}` : ''}`),
+  markWeatherNotificationRead: (notifId) =>
+    request(`/api/weather/notifications/${notifId}/read`, { method: 'POST' }),
+  submitDamageReport: (formData) =>
+    request('/api/weather/damage-reports', { method: 'POST', body: formData }),
+  damageReports: () => request('/api/weather/damage-reports'),
   assistantStatus: () => request('/api/assistant/status'),
   assistantChat: (payload) => request('/api/assistant/chat', {
     method: 'POST',

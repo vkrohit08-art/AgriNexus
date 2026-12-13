@@ -19,3 +19,8 @@ Thumbs.db
 .vscode/
 .idea/
 AGRI1/
+
+# Generated runtime artifacts & local DB
+Agri/backend/reports/
+Agri/backend/uploads/
+*.sqlite3
